@@ -573,6 +573,6 @@ Como instructor, quiero eliminar comentarios de un foro, para moderar contenido 
 
 ## Lo que queda por fuera del texto (se hace en la interfaz de GitHub)
 
-- Asignados: hoy ninguno tiene responsable. Sugerencia según roles del documento 01: seguridad y calificaciones, Michael Morales; administración y requisitos, Erick Cantillo; asistencia y boletín, Stiven Conrado; foros, diseño y diagramas, Aris Guerrero. Ojo: para asignar en GitHub la persona tiene que ser colaboradora del repo con su usuario.
+- Asignados: ya quedaron asignados en GitHub según los roles del documento 01. Seguridad y calificaciones: Michael Morales (@cynical-maker, también líder del proyecto). Administración: Erick Cantillo (@Erickxz6). Asistencia y boletín: Stiven Conrado (@stivenconrado12-prog). Foros, diseño y diagramas: Aris Guerrero (@guerrerobossa). Nota: en el documento 01 Michael Morales aparecía dos veces (como líder con el apellido mal escrito, "Motales", y como backend); es la misma persona y ya se corrigió en ese documento.
 - Hito: crear el hito "E4a" y agregarle los 25 issues, como pide la guía de la actividad.
 - Estado en el tablero: no moverlos a Hecho hasta que el PR de la rama-michael se revise y se fusione. Antes de eso quedan como estaban.

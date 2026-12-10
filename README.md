@@ -19,7 +19,7 @@ Acadex centraliza tres pilares en una plataforma web ágil (principio de fricci�
 ## Módulos y responsables (MoSCoW E4a)
 | Módulo | Dueño sugerido | Issues | Tablas |
 |---|---|---|---|
-| Común / proyecto base | Michael Morales (backend) | — | — |
+| Común / proyecto base | Michael Morales (líder del proyecto y backend, GitHub: cynical-maker) | — | — |
 | Seguridad y acceso | Michael Morales | #1–#4 | usuarios |
 | Administración | Michael Morales / Erick Cantillo | #5–#12 | usuarios, asignaturas, grupos, carga_academica, matricula_estudiante |
 | Asistencia (Acadex-Check) | Stiven Conrado | #13–#15 | asistencia, matricula, carga |
