@@ -7,6 +7,20 @@
   <h1>Usuarios</h1>
   <div th:replace="~{fragmentos :: mensajes}"></div>
   <a href="/admin/usuarios/nuevo" class="btn btn-primary">Nuevo usuario</a>
+  <form method="get" th:action="@{/admin/usuarios}">
+    <label>Rol
+      <select name="rol">
+        <option value="">Todos</option>
+        <option th:each="r : ${roles}" th:value="${r}" th:text="${r}" th:selected="${r.name() == rolSel}"></option>
+      </select></label>
+    <label>Estado
+      <select name="estado">
+        <option value="">Todos</option>
+        <option value="activo" th:selected="${estadoSel == 'activo'}">Activo</option>
+        <option value="inactivo" th:selected="${estadoSel == 'inactivo'}">Inactivo</option>
+      </select></label>
+    <button class="btn btn-outline">Filtrar</button>
+  </form>
   <table>
     <thead><tr><th>Documento</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
     <tbody>

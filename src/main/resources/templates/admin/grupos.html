@@ -7,11 +7,17 @@
   <h1>Grupos / fichas</h1>
   <div th:replace="~{fragmentos :: mensajes}"></div>
   <form th:action="@{/admin/grupos}" th:object="${nuevo}" method="post">
+    <input type="hidden" th:field="*{id}">
     <label>Código de ficha <input th:field="*{codigoFicha}" required></label>
     <label>Nombre <input th:field="*{nombreGrupo}" required></label>
-    <button class="btn btn-primary">Crear</button>
+    <button class="btn btn-primary">Guardar</button>
   </form>
-  <ul><li th:each="g : ${lista}" th:text="${g.codigoFicha} + ' — ' + ${g.nombreGrupo}"></li></ul>
+  <ul>
+    <li th:each="g : ${lista}">
+      <span th:text="${g.codigoFicha} + ' — ' + ${g.nombreGrupo}"></span>
+      <a th:href="@{/admin/grupos/{id}/editar(id=${g.id})}">Editar</a>
+    </li>
+  </ul>
 </main>
 <footer th:replace="~{fragmentos :: pie}"></footer>
 </body>

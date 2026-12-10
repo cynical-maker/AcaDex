@@ -13,4 +13,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     boolean existsByDocumento(String documento);
     List<Usuario> findByRol(Rol rol);
     List<Usuario> findByRolAndActivo(Rol rol, boolean activo);
+    List<Usuario> findByActivo(boolean activo);
+    Optional<Usuario> findByDocumento(String documento);
 }

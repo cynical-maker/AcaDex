@@ -33,8 +33,20 @@ public class AdminController {
 
     // ---- Usuarios (RF-05 a RF-08) ----
     @GetMapping("/usuarios")
-    public String usuarios(Model model) {
-        model.addAttribute("lista", usuarios.findAll());
+    public String usuarios(@RequestParam(required = false) String rol,
+                            @RequestParam(required = false) String estado, Model model) {
+        // Filtro por rol y estado (RF-08)
+        List<Usuario> lista;
+        Rol rolFiltro = rol == null || rol.isBlank() ? null : Rol.valueOf(rol);
+        Boolean activoFiltro = estado == null || estado.isBlank() ? null : estado.equalsIgnoreCase("activo");
+        if (rolFiltro != null && activoFiltro != null) lista = usuarios.findByRolAndActivo(rolFiltro, activoFiltro);
+        else if (rolFiltro != null) lista = usuarios.findByRol(rolFiltro);
+        else if (activoFiltro != null) lista = usuarios.findByActivo(activoFiltro);
+        else lista = usuarios.findAll();
+        model.addAttribute("lista", lista);
+        model.addAttribute("roles", Rol.values());
+        model.addAttribute("rolSel", rol);
+        model.addAttribute("estadoSel", estado);
         return "admin/usuarios";
     }
 
@@ -62,6 +74,16 @@ public class AdminController {
                 usuarioService.registrar(usuario, contraseniaTemporal);
             } else {
                 Usuario actual = usuarios.findById(usuario.getId()).orElseThrow();
+                var correoOtro = usuarios.findByCorreo(usuario.getCorreo());
+                if (correoOtro.isPresent() && !correoOtro.get().getId().equals(actual.getId())) {
+                    ra.addFlashAttribute("error", "Ese correo ya lo usa otro usuario");
+                    return "redirect:/admin/usuarios/" + actual.getId();
+                }
+                var docOtro = usuarios.findByDocumento(usuario.getDocumento());
+                if (docOtro.isPresent() && !docOtro.get().getId().equals(actual.getId())) {
+                    ra.addFlashAttribute("error", "Ese documento ya lo usa otro usuario");
+                    return "redirect:/admin/usuarios/" + actual.getId();
+                }
                 actual.setDocumento(usuario.getDocumento()); actual.setNombre(usuario.getNombre());
                 actual.setApellido(usuario.getApellido()); actual.setCorreo(usuario.getCorreo());
                 actual.setRol(usuario.getRol());
@@ -88,11 +110,26 @@ public class AdminController {
         return "admin/materias";
     }
 
+    @GetMapping("/materias/{id}/editar")
+    public String editarMateria(@PathVariable Long id, Model model) {
+        model.addAttribute("lista", materias.findAll());
+        model.addAttribute("nueva", materias.findById(id).orElseThrow());
+        return "admin/materias";
+    }
+
     @PostMapping("/materias")
     public String guardarMateria(@Valid Asignatura materia, BindingResult errores, RedirectAttributes ra) {
-        if (!errores.hasErrors() && materias.findByNombreMateria(materia.getNombreMateria()).isEmpty()) {
-            materias.save(materia);
-        } else { ra.addFlashAttribute("error", "Nombre de materia duplicado o inválido"); }
+        if (errores.hasErrors()) { ra.addFlashAttribute("error", "Datos de la materia inválidos"); return "redirect:/admin/materias"; }
+        var existente = materias.findByNombreMateria(materia.getNombreMateria());
+        if (existente.isPresent() && !existente.get().getId().equals(materia.getId())) {
+            ra.addFlashAttribute("error", "Ya existe una asignatura con ese nombre");
+            return "redirect:/admin/materias";
+        }
+        if (materia.getId() != null) { // editar (configurar, RF-09)
+            Asignatura actual = materias.findById(materia.getId()).orElseThrow();
+            actual.setNombreMateria(materia.getNombreMateria()); actual.setDescripcion(materia.getDescripcion());
+            materias.save(actual);
+        } else materias.save(materia);
         return "redirect:/admin/materias";
     }
 
@@ -104,11 +141,26 @@ public class AdminController {
         return "admin/grupos";
     }
 
+    @GetMapping("/grupos/{id}/editar")
+    public String editarGrupo(@PathVariable Long id, Model model) {
+        model.addAttribute("lista", grupos.findAll());
+        model.addAttribute("nuevo", grupos.findById(id).orElseThrow());
+        return "admin/grupos";
+    }
+
     @PostMapping("/grupos")
     public String guardarGrupo(@Valid Grupo grupo, BindingResult errores, RedirectAttributes ra) {
-        if (!errores.hasErrors() && grupos.findByCodigoFicha(grupo.getCodigoFicha()).isEmpty()) {
-            grupos.save(grupo);
-        } else { ra.addFlashAttribute("error", "Código de ficha duplicado o inválido"); }
+        if (errores.hasErrors()) { ra.addFlashAttribute("error", "Datos del grupo inválidos"); return "redirect:/admin/grupos"; }
+        var existente = grupos.findByCodigoFicha(grupo.getCodigoFicha());
+        if (existente.isPresent() && !existente.get().getId().equals(grupo.getId())) {
+            ra.addFlashAttribute("error", "Ya existe un grupo con ese código de ficha");
+            return "redirect:/admin/grupos";
+        }
+        if (grupo.getId() != null) { // editar (configurar, RF-10)
+            Grupo actual = grupos.findById(grupo.getId()).orElseThrow();
+            actual.setCodigoFicha(grupo.getCodigoFicha()); actual.setNombreGrupo(grupo.getNombreGrupo());
+            grupos.save(actual);
+        } else grupos.save(grupo);
         return "redirect:/admin/grupos";
     }
 

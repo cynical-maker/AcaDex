@@ -42,10 +42,21 @@ public class ForoController {
             .flatMap(m -> cargas.findByGrupoId(m.getGrupo().getId()).stream()).distinct().toList();
     }
 
+    /** Solo el instructor dueno de la carga o un estudiante matriculado en ese grupo (RF-22/RF-23). */
+    private boolean puedeVer(Foro foro) {
+        Usuario u = yo();
+        if (u.getRol() == Rol.INSTRUCTOR) {
+            return foro.getCarga().getInstructor().getId().equals(u.getId());
+        }
+        return matriculas.existsByEstudianteIdAndGrupoId(u.getId(), foro.getCarga().getGrupo().getId());
+    }
+
     @GetMapping
     public String lista(Model model) {
         model.addAttribute("misCargas", cargasVisibles());
-        model.addAttribute("foros", foros.findAllByOrderByFechaLimiteDesc());
+        var visibles = cargasVisibles().stream().map(CargaAcademica::getId).toList();
+        model.addAttribute("foros", foros.findAllByOrderByFechaLimiteDesc().stream()
+            .filter(f -> visibles.contains(f.getCarga().getId())).toList());
         return "foros/lista";
     }
 
@@ -60,8 +71,12 @@ public class ForoController {
     }
 
     @GetMapping("/{id}")
-    public String detalle(@PathVariable Long id, Model model) {
+    public String detalle(@PathVariable Long id, Model model, RedirectAttributes ra) {
         Foro foro = foros.findById(id).orElseThrow();
+        if (!puedeVer(foro)) {
+            ra.addFlashAttribute("error", "Ese foro no pertenece a tus grupos");
+            return "redirect:/foros";
+        }
         model.addAttribute("foro", foro);
         model.addAttribute("comentarios", comentarios.findByForoIdOrderByFechaPublicacionAsc(id)); // RF-23 cronológico
         model.addAttribute("esInstructorDueno", yo().getRol() == Rol.INSTRUCTOR
@@ -73,6 +88,10 @@ public class ForoController {
     @PostMapping("/{id}/comentar")
     public String comentar(@PathVariable Long id, @RequestParam String contenido, RedirectAttributes ra) {
         Foro foro = foros.findById(id).orElseThrow();
+        if (!puedeVer(foro)) {
+            ra.addFlashAttribute("error", "No puedes participar en este foro (RF-23)");
+            return "redirect:/foros";
+        }
         if (foro.isCerrado() || LocalDateTime.now().isAfter(foro.getFechaLimite())) {
             ra.addFlashAttribute("error", "Este foro está cerrado o vencido: no acepta respuestas (RF-24)");
         } else {
@@ -82,8 +101,12 @@ public class ForoController {
     }
 
     @PostMapping("/{id}/cerrar")
-    public String cerrar(@PathVariable Long id) {
+    public String cerrar(@PathVariable Long id, RedirectAttributes ra) {
         Foro foro = foros.findById(id).orElseThrow();
+        if (!puedeVer(foro) || yo().getRol() != Rol.INSTRUCTOR) {
+            ra.addFlashAttribute("error", "Solo el instructor dueno del foro puede cerrarlo (RF-24)");
+            return "redirect:/foros";
+        }
         foro.setCerrado(true); foros.save(foro); // RF-24: historial sigue visible
         return "redirect:/foros/" + id;
     }
