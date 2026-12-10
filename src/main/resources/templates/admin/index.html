@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Panel administrador')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1>Panel del administrador</h1>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <ul>
+    <li><a href="/admin/usuarios">Usuarios</a> (RF-05 a RF-08)</li>
+    <li><a href="/admin/materias">Asignaturas</a> (RF-09)</li>
+    <li><a href="/admin/grupos">Grupos / fichas</a> (RF-10)</li>
+    <li><a href="/admin/matriculas">Matrículas</a> (RF-11)</li>
+    <li><a href="/admin/carga-academica">Carga académica</a> (RF-12)</li>
+  </ul>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

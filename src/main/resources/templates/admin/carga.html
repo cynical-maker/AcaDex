@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Carga académica')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1>Carga académica (asignar materia a instructor)</h1>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <form th:action="@{/admin/carga-academica}" method="post">
+    <label>Instructor <select name="instructorId"><option th:each="i : ${instructores}" th:value="${i.id}" th:text="${i.nombreCompleto()}"></option></select></label>
+    <label>Materia <select name="materiaId"><option th:each="m : ${materias}" th:value="${m.id}" th:text="${m.nombreMateria}"></option></select></label>
+    <label>Grupo <select name="grupoId"><option th:each="g : ${grupos}" th:value="${g.id}" th:text="${g.codigoFicha}"></option></select></label>
+    <button class="btn btn-primary">Asignar</button>
+  </form>
+  <ul><li th:each="c : ${lista}" th:text="${c.instructor.nombreCompleto()} + ' · ' + ${c.materia.nombreMateria} + ' · ' + ${c.grupo.codigoFicha}"></li></ul>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

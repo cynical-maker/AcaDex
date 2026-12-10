@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Usuarios')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1>Usuarios</h1>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <a href="/admin/usuarios/nuevo" class="btn btn-primary">Nuevo usuario</a>
+  <table>
+    <thead><tr><th>Documento</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>
+      <tr th:each="u : ${lista}">
+        <td th:text="${u.documento}"></td><td th:text="${u.nombreCompleto()}"></td>
+        <td th:text="${u.correo}"></td><td th:text="${u.rol}"></td>
+        <td th:text="${u.activo} ? 'Activo' : 'Inactivo'"></td>
+        <td>
+          <a th:href="@{/admin/usuarios/{id}(id=${u.id})}">Editar</a>
+          <form th:if="${u.activo}" th:action="@{/admin/usuarios/{id}/inactivar(id=${u.id})}" method="post" style="display:inline"><button>Inactivar</button></form>
+          <form th:unless="${u.activo}" th:action="@{/admin/usuarios/{id}/reactivar(id=${u.id})}" method="post" style="display:inline"><button>Reactivar</button></form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza(${foro.titulo})}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1 th:text="${foro.titulo}"></h1>
+  <p th:text="${foro.descripcion}"></p>
+  <p>Estado: <span th:text="${foro.cerrado} ? 'Cerrado' : 'Abierto'"></span> · Vence: <span th:text="${foro.fechaLimite}"></span></p>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+
+  <form th:if="${esInstructorDueno and not foro.cerrado}" th:action="@{/foros/{id}/cerrar(id=${foro.id})}" method="post">
+    <button class="btn btn-outline">Cerrar foro</button>
+  </form>
+
+  <div th:each="c : ${comentarios}" class="comentario">
+    <p><strong th:text="${c.usuario.nombreCompleto()}"></strong> · <span th:text="${c.fechaPublicacion}"></span></p>
+    <p th:text="${c.contenido}"></p>
+    <form th:if="${esInstructorDueno}" th:action="@{/foros/{fid}/comentarios/{cid}/eliminar(fid=${foro.id},cid=${c.id})}" method="post">
+      <button>Eliminar comentario</button>
+    </form>
+  </div>
+
+  <form th:unless="${foro.cerrado}" th:action="@{/foros/{id}/comentar(id=${foro.id})}" method="post">
+    <label>Responder <textarea name="contenido" required></textarea></label>
+    <button class="btn btn-primary">Publicar</button>
+  </form>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>
