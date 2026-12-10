@@ -1,0 +1,122 @@
+@startuml
+' ACADEX - Diagrama de clases CORREGIDO (E4a)
+' Correcciones vs version original:
+' - Atributos PRIVADOS (-), metodos publicos (+)
+' - Asistencia con enum EstadoAsistencia (no boolean asistio): ver nota en docs/diagramas/README.md
+' - Nombres unificados con el diccionario de datos: documento, apellido, nombre_materia, codigo_ficha, nombre_grupo, cerrado
+' - Agregadas CargaAcademica y MatriculaEstudiante (estan en el ER y en la V1)
+title Acadex - Diagrama de clases (corregido)
+skinparam classAttributeIconSize 0
+skinparam classMethodIconSize 0
+
+enum Rol {
+  ADMIN
+  INSTRUCTOR
+  ESTUDIANTE
+}
+
+enum EstadoAsistencia {
+  PRESENTE
+  FALLA
+  EXCUSA
+}
+
+class Usuario {
+  - Long id
+  - String documento
+  - String nombre
+  - String apellido
+  - String correo
+  - String contraseniaHash
+  - Rol rol
+  - boolean activo
+  --
+  + login(correo, password) : boolean
+  + logout() : void
+  + actualizarInfo(datos) : boolean
+  + inactivar() : void
+  + nombreCompleto() : String
+}
+
+class Asignatura {
+  - Long id
+  - String nombreMateria
+  - String descripcion
+}
+
+class Grupo {
+  - Long id
+  - String codigoFicha
+  - String nombreGrupo
+}
+
+class CargaAcademica {
+  - Long id
+  --
+  + (instructor, materia, grupo) : unique
+}
+
+class MatriculaEstudiante {
+  - Long id
+  --
+  + (estudiante, grupo) : unique
+}
+
+class Asistencia {
+  - Long id
+  - LocalDate fecha
+  - EstadoAsistencia estado
+  --
+  + registrar() : void
+}
+
+class Calificacion {
+  - Long id
+  - BigDecimal notaDesempenio
+  - BigDecimal notaConocimiento
+  - BigDecimal notaProducto
+  - BigDecimal promedioFinal
+  --
+  + calcularPromedio() : BigDecimal
+}
+
+class Foro {
+  - Long id
+  - String titulo
+  - String descripcion
+  - LocalDateTime fechaLimite
+  - boolean cerrado
+  --
+  + cerrar() : void
+}
+
+class ComentarioForo {
+  - Long id
+  - String contenido
+  - LocalDateTime fechaPublicacion
+}
+
+Usuario "1" -- "*" CargaAcademica : instructor dicta >
+Usuario "1" -- "*" MatriculaEstudiante : se matricula en >
+Usuario "1" -- "*" ComentarioForo : publica >
+Usuario --> Rol : tiene >
+
+Asignatura "1" -- "*" CargaAcademica
+Grupo "1" -- "*" CargaAcademica
+Grupo "1" -- "*" MatriculaEstudiante : alberga >
+
+CargaAcademica "1" -- "*" Asistencia : se registra en >
+CargaAcademica "1" -- "*" Calificacion : se evalua en >
+CargaAcademica "1" -- "*" Foro : tiene asociado >
+MatriculaEstudiante "1" -- "*" Asistencia : registra asistencia de >
+MatriculaEstudiante "1" -- "*" Calificacion : recibe notas de >
+Asistencia --> EstadoAsistencia
+
+Foro "1" -- "*" ComentarioForo : contiene >
+
+note bottom of Usuario
+  Administrador, Instructor y Estudiante
+  son el mismo Usuario con distinto Rol
+  (RN-01: un unico rol por usuario).
+end note
+@enduml

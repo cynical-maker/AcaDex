@@ -1,0 +1,83 @@
+@startuml
+' ACADEX - Modelo entidad-relacion (9 tablas, coincide con V1__esquema.sql)
+title Acadex - Diagrama entidad-relacion
+
+entity "usuarios" as usuarios {
+  * id_usuario : bigint <<PK>>
+  * documento : varchar(20) <<UK>>
+  * nombre : varchar(100)
+  * apellido : varchar(100)
+  * correo : varchar(150) <<UK>>
+  * contrasenia_hash : varchar(255)
+  * rol : varchar(20) <<check ADMIN,INSTRUCTOR,ESTUDIANTE>>
+  * activo : boolean
+}
+entity "asignaturas" as asignaturas {
+  * id_materia : bigint <<PK>>
+  * nombre_materia : varchar(100) <<UK>>
+  --
+  descripcion : text
+}
+entity "grupos" as grupos {
+  * id_grupo : bigint <<PK>>
+  * codigo_ficha : varchar(20) <<UK>>
+  * nombre_grupo : varchar(100)
+}
+entity "carga_academica" as carga {
+  * id_carga : bigint <<PK>>
+  * id_instructor : bigint <<FK>>
+  * id_materia : bigint <<FK>>
+  * id_grupo : bigint <<FK>>
+}
+entity "matricula_estudiante" as matricula {
+  * id_matricula : bigint <<PK>>
+  * id_estudiante : bigint <<FK>>
+  * id_grupo : bigint <<FK>>
+}
+entity "asistencia" as asistencia {
+  * id_asistencia : bigint <<PK>>
+  * fecha : date
+  * estado : varchar(10) <<check PRESENTE,FALLA,EXCUSA>>
+  * id_matricula : bigint <<FK>>
+  * id_carga : bigint <<FK>>
+}
+entity "calificacion" as calificacion {
+  * id_calificacion : bigint <<PK>>
+  --
+  nota_desempenio : numeric(4,2)
+  nota_conocimiento : numeric(4,2)
+  nota_producto : numeric(4,2)
+  promedio_final : numeric(4,2) <<calculado>>
+  * id_matricula : bigint <<FK>>
+  * id_carga : bigint <<FK>>
+}
+entity "foro" as foro {
+  * id_foro : bigint <<PK>>
+  * titulo : varchar(150)
+  --
+  descripcion : text
+  * fecha_limite : timestamp(6)
+  * cerrado : boolean
+  * id_carga : bigint <<FK>>
+}
+entity "comentario_foro" as comentario {
+  * id_comentario : bigint <<PK>>
+  * contenido : text
+  * fecha_publicacion : timestamp(6)
+  * id_foro : bigint <<FK>>
+  * id_usuario : bigint <<FK>>
+}
+
+usuarios ||--o{ carga : "dicta como instructor"
+usuarios ||--o{ matricula : "se registra como estudiante en"
+usuarios ||--o{ comentario : "publica"
+asignaturas ||--o{ carga : "se imparte en"
+grupos ||--o{ carga : "recibe"
+grupos ||--o{ matricula : "alberga"
+carga ||--o{ asistencia : "corresponde a"
+carga ||--o{ calificacion : "se evalua en"
+carga ||--o{ foro : "tiene asociado"
+matricula ||--o{ asistencia : "registra asistencia de"
+matricula ||--o{ calificacion : "recibe notas de"
+foro ||--o{ comentario : "contiene"
+@enduml
