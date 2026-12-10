@@ -57,7 +57,7 @@ Acadex centraliza tres pilares en una plataforma web ágil (principio de fricci�
 | Calificaciones e indicadores | Michael Morales (@cynical-maker) | #16–#20 | calificacion |
 | Boletín digital | Stiven Conrado (@stivenconrado12-prog) | #21 | calificacion, asistencia |
 | Foros (Acadex-Debate) | Aris Guerrero (@guerrerobossa) | #22–#25 | foro, comentario_foro |
-| Diseño / diagramas / prototipo | Aris Guerrero (@guerrerobossa) | — | docs/diagramas |
+| Diseño / diagramas / prototipo | Aris Guerrero (@guerrerobossa) | — | Drive: 04_Modelado_UML |
 
 ## Cómo ejecutar
 ```bash
@@ -80,8 +80,7 @@ Sin Docker (PostgreSQL local):
 
 ## Verificación
 - `./mvnw test` → 7 tests (reglas de promedio/riesgos + contextLoads con H2).
-- Ver `docs/VERIFICACION_E4a.md`: checklist RF por RF con su evidencia.
-- Seguimiento en GitHub: issues #1 al #25, dentro del hito E4a.
+- La verificación RF por RF se lleva en los issues de GitHub #1 al #25 (hito E4a) y en la carpeta 05_Validación de Drive.
 
 ## Estructura
 ```
@@ -94,8 +93,9 @@ src/main/java/.../acadex/
 src/main/resources/
   db/migration/  V1__esquema.sql, V2__datos.sql (Flyway)
   templates/     vistas Thymeleaf por módulo + fragmentos.html
-docs/diagramas/  fuentes PlantUML (.puml) + PNG corregidos y originales E2
 ```
+
+Los diagramas y demás documentación del proyecto se manejan en las carpetas de Drive del equipo (01 a 06), no en este repositorio.
 
 ## Reglas de negocio implementadas
 - RN-01 Un único rol por usuario (ADMIN/INSTRUCTOR/ESTUDIANTE)
