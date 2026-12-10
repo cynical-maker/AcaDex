@@ -1,10 +1,33 @@
 # Acadex — Plataforma web de gestión académica
 
+<div align="center">
+
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3-005F0F?style=for-the-badge&logo=thymeleaf&logoColor=white)
+![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=for-the-badge&logo=flyway&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+</div>
+
 Proyecto formativo SENA ADSO · Ficha 3230489 · Instructor: Juan Carlos Ceballos Mendoza
 
 Acadex centraliza tres pilares en una plataforma web ágil (principio de fricción cero):
 **asistencia** (Acadex-Check), **calificaciones por evidencias** con alertas de riesgo, y
 **foros** por materia/grupo (Acadex-Debate), para Administrador, Instructor y Estudiante.
+
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="48" title="Java 21">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="48" title="Spring Boot">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="48" title="PostgreSQL">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" width="48" title="Maven">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" width="48" title="Docker">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="48" title="HTML5">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="48" title="CSS3">
+</p>
 
 ## Stack (decisión E4a)
 - **Backend**: Java 21 + Spring Boot 4 + Spring Data JPA + Spring Security (sesión por roles) + Flyway
@@ -16,17 +39,25 @@ Acadex centraliza tres pilares en una plataforma web ágil (principio de fricci�
 > 2. **Numeración única de RF**: se adopta la numeración de GitHub issues #1–#25 (la de las Historias de Usuario). `ACADEX_03_Requisitos` usa otra numeración (RF-01..30) — **corregir ese documento** para que coincida.
 > 3. Parámetros definidos: **nota mínima aprobatoria 3.0** (escala 0.0–5.0) y **pesos iguales** entre Desempeño/Conocimiento/Producto.
 
+## Funcionalidades por rol
+
+| Rol | Qué puede hacer |
+|---|---|
+| Administrador | Registrar, editar e inactivar usuarios; crear asignaturas y grupos/fichas; matricular estudiantes; asignar carga académica a instructores |
+| Instructor | Tomar asistencia masiva de sus grupos; registrar y editar notas por evidencia; ver indicadores de riesgo (nota baja y fallas); crear y moderar foros |
+| Estudiante | Consultar su boletín digital (evidencias, promedio y % de fallas) y participar en los foros de sus grupos |
+
 ## Módulos y responsables (MoSCoW E4a)
 | Módulo | Dueño sugerido | Issues | Tablas |
 |---|---|---|---|
 | Común / proyecto base | Michael Morales (líder del proyecto y backend, GitHub: cynical-maker) | — | — |
-| Seguridad y acceso | Michael Morales | #1–#4 | usuarios |
-| Administración | Michael Morales / Erick Cantillo | #5–#12 | usuarios, asignaturas, grupos, carga_academica, matricula_estudiante |
-| Asistencia (Acadex-Check) | Stiven Conrado | #13–#15 | asistencia, matricula, carga |
-| Calificaciones e indicadores | Michael Morales | #16–#20 | calificacion |
-| Boletín digital | Stiven Conrado | #21 | calificacion, asistencia |
-| Foros (Acadex-Debate) | Aris Guerrero | #22–#25 | foro, comentario_foro |
-| Diseño / diagramas / prototipo | Aris Guerrero | — | docs/diagramas |
+| Seguridad y acceso | Michael Morales (@cynical-maker) | #1–#4 | usuarios |
+| Administración | Erick Cantillo (@Erickxz6) | #5–#12 | usuarios, asignaturas, grupos, carga_academica, matricula_estudiante |
+| Asistencia (Acadex-Check) | Stiven Conrado (@stivenconrado12-prog) | #13–#15 | asistencia, matricula, carga |
+| Calificaciones e indicadores | Michael Morales (@cynical-maker) | #16–#20 | calificacion |
+| Boletín digital | Stiven Conrado (@stivenconrado12-prog) | #21 | calificacion, asistencia |
+| Foros (Acadex-Debate) | Aris Guerrero (@guerrerobossa) | #22–#25 | foro, comentario_foro |
+| Diseño / diagramas / prototipo | Aris Guerrero (@guerrerobossa) | — | docs/diagramas |
 
 ## Cómo ejecutar
 ```bash
@@ -40,11 +71,17 @@ Sin Docker (PostgreSQL local):
 ```
 
 **Usuarios de prueba** (clave `acadex123` — *cambiar al desplegar*):
-`admin@acadex.edu.co` (ADMIN) · `instructor@acadex.edu.co` (INSTRUCTOR) · `estudiante@acadex.edu.co` (ESTUDIANTE)
+
+| Rol | Correo |
+|---|---|
+| ADMIN | admin@acadex.edu.co |
+| INSTRUCTOR | instructor@acadex.edu.co |
+| ESTUDIANTE | estudiante@acadex.edu.co |
 
 ## Verificación
 - `./mvnw test` → 7 tests (reglas de promedio/riesgos + contextLoads con H2).
 - Ver `docs/VERIFICACION_E4a.md`: checklist RF por RF con su evidencia.
+- Seguimiento en GitHub: issues #1 al #25, dentro del hito E4a.
 
 ## Estructura
 ```
