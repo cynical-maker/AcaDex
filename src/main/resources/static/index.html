@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acadex · Gestión académica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y oscuro">
+  <label for="tema" class="tema-btn"></label>
+
+
+  <header class="topbar">
+    <a href="#" class="logo">
+        <img src="img/acadex-logo-claro.png" alt="Acadex" class="logo-img logo-claro">
+        <img src="img/acadex-logo-oscuro.png" alt="Acadex" class="logo-img logo-oscuro">
+    </a>
+    <nav class="menu">
+      <a href="#funciones">Funciones</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#roles">Para quién</a>
+      <a href="login.html" class="btn btn-outline">Iniciar sesión</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Portada -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Asistencias, notas y comunicación en un solo lugar.</h1>
+        <p>Acadex ayuda a los docentes a registrar en minutos lo que antes tomaba horas, y avisa a tiempo cuando un estudiante empieza a quedarse atrás.</p>
+        <div class="hero-actions">
+          <a href="registro.html" class="btn btn-primary">Crear cuenta institucional</a>
+          <a href="#como-funciona" class="btn btn-link">Ver cómo funciona</a>
+        </div>
+      </div>
+
+      <!-- Vista previa de una planilla -->
+      <figure class="planilla">
+        <figcaption>Matemáticas · Grado 10-B</figcaption>
+        <table>
+          <thead>
+            <tr><th>Estudiante</th><th>Fallas</th><th>Promedio</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Laura Gómez</td><td>1</td><td><span class="nota ok">4.5</span></td></tr>
+            <tr><td>Andrés Pérez</td><td>2</td><td><span class="nota ok">3.9</span></td></tr>
+            <tr class="riesgo"><td>Camilo Ruiz</td><td>7</td><td><span class="nota mal">2.4</span></td></tr>
+            <tr><td>Sofía Herrera</td><td>0</td><td><span class="nota ok">4.2</span></td></tr>
+          </tbody>
+        </table>
+        <p class="alerta">Camilo Ruiz está en riesgo: 7 fallas y promedio bajo 3.0</p>
+      </figure>
+    </section>
+
+    <!-- Tres pilares -->
+    <section id="funciones" class="funciones">
+      <h2>Lo que puedes hacer con Acadex</h2>
+      <div class="pilares">
+        <article>
+          <h3>Control de asistencia</h3>
+          <p>Toma lista en segundos desde el celular o el computador. Las fallas se suman solas y quedan visibles para todos los responsables.</p>
+        </article>
+        <article>
+          <h3>Calificación por componentes</h3>
+          <p>Define el peso de quices, talleres y exámenes. Acadex calcula el promedio de cada estudiante a medida que registras las notas.</p>
+        </article>
+        <article>
+          <h3>Foros temáticos</h3>
+          <p>Resuelve dudas y publica anuncios dentro de cada materia, sin depender de grupos de mensajería externos.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pasos -->
+    <section id="como-funciona" class="pasos">
+      <h2>Cómo funciona</h2>
+      <ol>
+        <li><strong>Registra</strong> la asistencia y las notas de cada clase.</li>
+        <li><strong>Acadex calcula</strong> promedios y fallas acumuladas al instante.</li>
+        <li><strong>Recibe alertas</strong> cuando un estudiante entra en riesgo de perder o desertar.</li>
+      </ol>
+    </section>
+
+    <!-- Roles -->
+    <section id="roles" class="roles">
+      <h2>Una vista para cada persona</h2>
+      <dl>
+        <div><dt>Docentes</dt><dd>Toman lista, califican y moderan los foros de sus materias.</dd></div>
+        <div><dt>Estudiantes</dt><dd>Consultan sus notas, fallas y anuncios en cualquier momento.</dd></div>
+        <div><dt>Coordinación</dt><dd>Ven el panorama de toda la institución y los casos en riesgo.</dd></div>
+      </dl>
+    </section>
+
+    <!-- Llamado a la acción -->
+    <section class="cta">
+      <h2>Empieza este periodo con todo organizado.</h2>
+      <a href="registro.html" class="btn btn-primary">Crear cuenta institucional</a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 Acadex. Proyecto de gestión académica.</p>
+    <nav>
+      <a href="#">Términos</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Contacto</a>
+    </nav>
+  </footer>
+
+</body>
+</html>

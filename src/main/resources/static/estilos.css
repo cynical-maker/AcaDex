@@ -1,0 +1,195 @@
+/* ===== Colores y variables ===== */
+:root {
+  --tinta: #1F3A5F;      /* azul principal */
+  --papel: #F7F9FC;      /* fondo */
+  --hoja: #FFFFFF;       /* superficies */
+  --texto: #1B2430;
+  --suave: #5B6675;
+  --linea: #D8DEE7;
+  --verde: #2E8B57;      /* nota aprobada */
+  --rojo: #C0392B;       /* riesgo */
+  --rojo-fondo: #FBEAE8;
+  --ancho: 1100px;
+}
+
+/* Modo oscuro: se activa con el botón (sin JavaScript) */
+:root:has(#tema:checked) {
+  --tinta: #8FB3E8;
+  --papel: #121821;
+  --hoja: #1A2230;
+  --texto: #E6ECF3;
+  --suave: #A3AEBD;
+  --linea: #2C3647;
+  --verde: #5CC48A;
+  --rojo: #FF7A6B;
+  --rojo-fondo: #3A2224;
+  color-scheme: dark;
+}
+
+/* ===== Logo con imagen ===== */
+.logo-img { height: 70px; width: auto; display: block; }
+.logo-oscuro { display: none; }
+:root:has(#tema:checked) .logo-claro { display: none; }
+:root:has(#tema:checked) .logo-oscuro { display: block; }
+
+/* Botón de tema */
+.tema-input { position: absolute; opacity: 0; pointer-events: none; }
+.tema-btn {
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 50;
+  display: flex; align-items: center; gap: .4rem;
+  padding: .6rem 1rem; border-radius: 999px; cursor: pointer;
+  background: var(--hoja); color: var(--texto);
+  border: 1px solid var(--linea); font-size: .9rem;
+  box-shadow: 0 4px 14px rgba(0,0,0,.15);
+}
+.tema-btn::before { content: "Modo oscuro"; }
+.tema-input:checked + .tema-btn::before { content: "Modo claro"; }
+.tema-input:focus-visible + .tema-btn { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Lexend", system-ui, sans-serif;
+  background: var(--papel);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+h1, h2, h3 { line-height: 1.2; }
+h2 { font-size: 1.9rem; margin-bottom: 2rem; }
+
+section { max-width: var(--ancho); margin: 0 auto; padding: 4.5rem 1.5rem; }
+
+/* ===== Botones ===== */
+.btn {
+  display: inline-block;
+  padding: .75rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.btn-primary { background: var(--tinta); color: var(--papel); }
+.btn-primary:hover { opacity: .9; }
+.btn-outline { border: 2px solid var(--tinta); color: var(--tinta); padding: .5rem 1.1rem; }
+.btn-link { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ===== Barra superior ===== */
+.topbar {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.logo { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.3rem; color: var(--tinta); }
+.logo-mark {
+  display: grid; place-items: center;
+  width: 2rem; height: 2rem;
+  background: var(--tinta); color: var(--papel);
+  border-radius: 6px;
+}
+.menu { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.menu a:not(.btn):hover { color: var(--tinta); }
+
+/* ===== Portada ===== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding-top: 3rem;
+}
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1.2rem; }
+.hero-text p { color: var(--suave); font-size: 1.15rem; max-width: 34rem; margin-bottom: 2rem; }
+.hero-actions { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+
+/* Planilla de ejemplo */
+.planilla {
+  background: var(--hoja);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.planilla figcaption { font-weight: 700; margin-bottom: 1rem; }
+.planilla table { width: 100%; border-collapse: collapse; }
+.planilla th { text-align: left; font-weight: 500; color: var(--suave); font-size: .9rem; }
+.planilla th, .planilla td { padding: .6rem .5rem; border-bottom: 1px solid var(--linea); }
+.planilla tr.riesgo td { background: var(--rojo-fondo); }
+.nota { font-weight: 700; }
+.nota.ok { color: var(--verde); }
+.nota.mal { color: var(--rojo); }
+.alerta {
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  border-left: 4px solid var(--rojo);
+  background: var(--rojo-fondo);
+  font-size: .95rem;
+}
+
+/* ===== Funciones (tres pilares) ===== */
+.pilares {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.pilares article { padding: 0 2rem; border-left: 2px solid var(--linea); }
+.pilares article:first-child { padding-left: 0; border-left: none; }
+.pilares h3 { font-size: 1.2rem; margin-bottom: .6rem; color: var(--tinta); }
+.pilares p { color: var(--suave); }
+
+/* ===== Cómo funciona ===== */
+.pasos ol { list-style: none; counter-reset: paso; display: grid; gap: 1.2rem; max-width: 40rem; }
+.pasos li { counter-increment: paso; display: flex; gap: 1rem; align-items: baseline; font-size: 1.15rem; }
+.pasos li::before {
+  content: counter(paso);
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  width: 2.2rem; height: 2.2rem;
+  border-radius: 50%;
+  background: var(--tinta); color: var(--papel);
+  font-weight: 700;
+}
+
+/* ===== Roles ===== */
+.roles dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.roles dt { font-weight: 700; font-size: 1.15rem; margin-bottom: .3rem; }
+.roles dd { color: var(--suave); }
+
+/* ===== Llamado a la acción ===== */
+.cta {
+  text-align: center;
+  background: var(--hoja);
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  margin-bottom: 4rem;
+}
+.cta h2 { margin-bottom: 1.5rem; }
+
+/* ===== Pie de página ===== */
+.pie {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  border-top: 1px solid var(--linea);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: var(--suave);
+  font-size: .9rem;
+}
+.pie nav { display: flex; gap: 1.5rem; }
+
+/* ===== Celular y tablet ===== */
+@media (max-width: 800px) {
+  .hero, .roles dl { grid-template-columns: 1fr; }
+  .pilares { grid-template-columns: 1fr; gap: 2rem; }
+  .pilares article { padding: 0; border-left: none; }
+  .menu { gap: 1rem; font-size: .95rem; }
+  section { padding: 3rem 1.25rem; }
+}

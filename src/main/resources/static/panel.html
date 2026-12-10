@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel · Acadex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body class="app">
+  <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y oscuro">
+  <label for="tema" class="tema-btn"></label>
+
+
+  <aside class="lateral">
+    <a href="#" class="logo">
+        <img src="img/acadex-logo-claro.png" alt="Acadex" class="logo-img logo-claro">
+        <img src="img/acadex-logo-oscuro.png" alt="Acadex" class="logo-img logo-oscuro">
+    </a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#notas">Notas</a>
+      <a href="#asistencia">Asistencia</a>
+      <a href="#foros">Foros</a>
+      <a href="#alertas">Alertas</a>
+      <a href="#perfil">Mi perfil</a>
+    </nav>
+    <a href="login.html" class="salir">Cerrar sesión</a>
+  </aside>
+
+  <main class="vistas">
+
+    <!-- INICIO -->
+    <section id="inicio" class="vista">
+      <h1>Hola, profe Martínez</h1>
+      <div class="resumen">
+        <a href="#notas"><strong>4</strong> materias a cargo</a>
+        <a href="#asistencia"><strong>92%</strong> asistencia esta semana</a>
+        <a href="#alertas" class="peligro"><strong>3</strong> estudiantes en riesgo</a>
+        <a href="#foros"><strong>5</strong> preguntas sin responder</a>
+      </div>
+      <h2>Accesos rápidos</h2>
+      <div class="accesos">
+        <a href="#asistencia" class="btn btn-primary">Tomar asistencia</a>
+        <a href="#notas" class="btn btn-outline">Registrar notas</a>
+        <a href="#foros" class="btn btn-outline">Publicar anuncio</a>
+      </div>
+    </section>
+
+    <!-- NOTAS -->
+    <section id="notas" class="vista">
+      <h1>Notas · Matemáticas 10-B</h1>
+      <p class="ayuda">Quices 30% · Talleres 30% · Examen 40%</p>
+      <div class="tabla-scroll">
+        <table class="tabla">
+          <thead><tr><th>Estudiante</th><th>Quices</th><th>Talleres</th><th>Examen</th><th>Definitiva</th></tr></thead>
+          <tbody>
+            <tr><td>Laura Gómez</td><td><input value="4.6"></td><td><input value="4.4"></td><td><input value="4.5"></td><td class="ok">4.5</td></tr>
+            <tr><td>Andrés Pérez</td><td><input value="3.8"></td><td><input value="4.0"></td><td><input value="3.9"></td><td class="ok">3.9</td></tr>
+            <tr class="fila-riesgo"><td>Camilo Ruiz</td><td><input value="2.5"></td><td><input value="2.0"></td><td><input value="2.6"></td><td class="mal">2.4</td></tr>
+            <tr><td>Sofía Herrera</td><td><input value="4.1"></td><td><input value="4.3"></td><td><input value="4.2"></td><td class="ok">4.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="btn btn-primary">Guardar notas</button>
+    </section>
+
+    <!-- ASISTENCIA -->
+    <section id="asistencia" class="vista">
+      <h1>Asistencia · 9 de diciembre</h1>
+      <ul class="lista-asistencia">
+        <li>Laura Gómez <span><label><input type="radio" name="a1" checked> Asistió</label><label><input type="radio" name="a1"> Falló</label></span></li>
+        <li>Andrés Pérez <span><label><input type="radio" name="a2" checked> Asistió</label><label><input type="radio" name="a2"> Falló</label></span></li>
+        <li>Camilo Ruiz <span><label><input type="radio" name="a3"> Asistió</label><label><input type="radio" name="a3" checked> Falló</label></span></li>
+        <li>Sofía Herrera <span><label><input type="radio" name="a4" checked> Asistió</label><label><input type="radio" name="a4"> Falló</label></span></li>
+      </ul>
+      <button class="btn btn-primary">Guardar asistencia</button>
+    </section>
+
+    <!-- FOROS -->
+    <section id="foros" class="vista">
+      <h1>Foros</h1>
+      <article class="post">
+        <h3>¿El taller 3 se entrega impreso?</h3>
+        <p>Sofía Herrera · Matemáticas · hace 2 horas</p>
+      </article>
+      <article class="post">
+        <h3>Anuncio: examen final el 15 de diciembre</h3>
+        <p>Prof. Martínez · Matemáticas · ayer</p>
+      </article>
+      <h2>Nueva publicación</h2>
+      <textarea rows="4" placeholder="Escribe tu pregunta o anuncio"></textarea>
+      <button class="btn btn-primary">Publicar</button>
+    </section>
+
+    <!-- ALERTAS -->
+    <section id="alertas" class="vista">
+      <h1>Estudiantes en riesgo</h1>
+      <article class="post alerta-item"><h3>Camilo Ruiz · 10-B</h3><p>7 fallas y promedio 2.4 en Matemáticas</p></article>
+      <article class="post alerta-item"><h3>Juliana Torres · 11-A</h3><p>Promedio 2.8 en Física</p></article>
+      <article class="post alerta-item"><h3>Mateo Díaz · 9-C</h3><p>6 fallas en el último mes</p></article>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="perfil" class="vista">
+      <h1>Mi perfil</h1>
+      <dl class="datos">
+        <dt>Nombre</dt><dd>Carlos Martínez</dd>
+        <dt>Rol</dt><dd>Docente</dd>
+        <dt>Correo</dt><dd>cmartinez@colegio.edu.co</dd>
+        <dt>Materias</dt><dd>Matemáticas, Física</dd>
+      </dl>
+    </section>
+
+  </main>
+</body>
+</html>
