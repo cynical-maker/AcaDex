@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta · Acadex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body class="login">
+  <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y oscuro">
+  <label for="tema" class="tema-btn"></label>
+
+  <main class="login-caja registro-caja">
+    <a href="#" class="logo">
+        <img src="img/acadex-logo-claro.png" alt="Acadex" class="logo-img logo-claro">
+        <img src="img/acadex-logo-oscuro.png" alt="Acadex" class="logo-img logo-oscuro">
+    </a>
+    <h1>Crear cuenta institucional</h1>
+    <form action="login.html">
+      <label for="institucion">Nombre de la institución</label>
+      <input id="institucion" type="text" placeholder="Colegio San José" required>
+
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" type="text" required>
+
+      <label for="documento">Número de documento</label>
+      <input id="documento" type="text" inputmode="numeric" required>
+
+      <label for="correo">Correo institucional</label>
+      <input id="correo" type="email" placeholder="nombre@colegio.edu.co" required>
+
+      <label for="rol">Rol</label>
+      <select id="rol" required>
+        <option value="">Selecciona tu rol</option>
+        <option>Docente</option>
+        <option>Estudiante</option>
+        <option>Coordinación</option>
+      </select>
+
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+
+      <label for="clave2">Confirmar contraseña</label>
+      <input id="clave2" type="password" minlength="8" required>
+
+      <label class="check">
+        <input type="checkbox" required> Acepto los términos y la política de privacidad
+      </label>
+
+      <button class="btn btn-primary" type="submit">Crear cuenta</button>
+    </form>
+    <p class="nota-pie">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+  </main>
+
+  <style>
+    .registro-caja { max-width: 440px; margin: 2rem 0; }
+    .check { display: flex; gap: .6rem; align-items: flex-start; margin-top: .5rem; font-size: .9rem; }
+    .check input { width: auto; margin-top: .3rem; accent-color: var(--tinta); }
+    .nota-pie { color: var(--suave); }
+    .nota-pie a { color: var(--tinta); }
+  </style>
+</body>
+</html>

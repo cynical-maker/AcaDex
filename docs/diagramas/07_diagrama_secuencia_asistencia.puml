@@ -1,0 +1,24 @@
+@startuml
+' ACADEX - Secuencia: registro de asistencia masiva (RF-13/RF-15)
+title Acadex - Secuencia: tomar asistencia
+
+actor Instructor
+participant "InstructorController" as C
+participant "AsistenciaRepository" as R
+participant "Calificacion/AsistenciaService" as S
+database "PostgreSQL" as DB
+
+Instructor -> C : GET /instructor/asistencia?cargaId&fecha
+C -> R : matriculas por grupo de la carga
+R -> DB : SELECT matricula_estudiante
+DB --> C : lista de estudiantes
+C --> Instructor : cuadricula (PRESENTE por defecto)
+
+Instructor -> C : POST /instructor/asistencia (estado por estudiante)
+loop cada estudiante matriculado
+  C -> R : upsert asistencia (matricula, carga, fecha)
+  R -> DB : INSERT/UPDATE estado
+end
+C -> S : recalcular % fallas
+S --> Instructor : guardado + alertas >15% (ambar)
+@enduml

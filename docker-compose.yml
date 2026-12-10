@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DB_NAME:-acadex}
+      POSTGRES_USER: ${DB_USER:-acadex}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-acadex}
+    ports:
+      - "5432:5432"
+    volumes:
+      - acadex-db:/var/lib/postgresql/data
+  app:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-acadex}
+      DB_USER: ${DB_USER:-acadex}
+      DB_PASSWORD: ${DB_PASSWORD:-acadex}
+    ports:
+      - "8080:8080"
+volumes:
+  acadex-db:

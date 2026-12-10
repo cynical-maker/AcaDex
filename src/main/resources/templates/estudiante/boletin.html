@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Boletín digital')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1>Mi boletín digital</h1>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <table>
+    <thead><tr><th>Asignatura</th><th>Desempeño</th><th>Conocimiento</th><th>Producto</th><th>Promedio</th><th>% fallas</th></tr></thead>
+    <tbody>
+      <tr th:each="f : ${filas}">
+        <td th:text="${f['materia']}"></td><td th:text="${f['desempenio']}"></td>
+        <td th:text="${f['conocimiento']}"></td><td th:text="${f['producto']}"></td>
+        <td th:text="${f['promedio']}"></td><td th:text="${f['porcentajeFallas']} + '%'"></td>
+      </tr>
+    </tbody>
+  </table>
+  <p th:if="${filas.isEmpty()}">Aún no tienes materias asignadas.</p>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

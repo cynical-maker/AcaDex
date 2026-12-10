@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Iniciar sesión')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1>Iniciar sesión</h1>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <form th:action="@{/login}" method="post">
+    <label>Correo <input type="email" name="correo" required></label>
+    <label>Contraseña <input type="password" name="password" required></label>
+    <button type="submit" class="btn btn-primary">Entrar</button>
+  </form>
+  <p>Usuarios de prueba: admin@acadex.edu.co · instructor@acadex.edu.co · estudiante@acadex.edu.co (clave: acadex123)</p>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

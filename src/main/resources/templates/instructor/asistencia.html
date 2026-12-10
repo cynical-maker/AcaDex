@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Asistencia')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1>Asistencia masiva (Acadex-Check)</h1>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <form method="get" th:action="@{/instructor/asistencia}">
+    <label>Carga (materia · grupo)
+      <select name="cargaId">
+        <option th:each="c : ${misCargas}" th:value="${c.id}" th:selected="${c.id == cargaId}"
+                th:text="${c.materia.nombreMateria} + ' · ' + ${c.grupo.codigoFicha}"></option>
+      </select></label>
+    <label>Fecha <input type="date" name="fecha" th:value="${fecha}"></label>
+    <button class="btn btn-primary">Cargar lista</button>
+  </form>
+
+  <form th:if="${cargaId != null}" th:action="@{/instructor/asistencia}" method="post">
+    <input type="hidden" name="cargaId" th:value="${cargaId}">
+    <input type="hidden" name="fecha" th:value="${fecha}">
+    <table>
+      <thead><tr><th>Estudiante</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr th:each="m : ${matriculas}">
+          <td th:text="${m.estudiante.nombreCompleto()}"></td>
+          <td>
+            <select th:name="'estado_' + ${m.id}">
+              <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"
+                th:selected="${registros.?[matricula.id == __${m.id}__].size() > 0 and registros.?[matricula.id == __${m.id}__][0].estado.name() == e.name()}"></option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="btn btn-primary">Guardar asistencia</button>
+  </form>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Panel instructor')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1>Panel del instructor</h1>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <ul>
+    <li><a href="/instructor/asistencia">Tomar asistencia</a> (RF-13 a RF-15)</li>
+    <li><a href="/instructor/calificaciones">Calificaciones</a> (RF-16 a RF-18)</li>
+    <li><a href="/instructor/indicadores">Indicadores de riesgo</a> (RF-19/RF-20)</li>
+    <li><a href="/foros">Foros</a> (RF-22 a RF-25)</li>
+  </ul>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

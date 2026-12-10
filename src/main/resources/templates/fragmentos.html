@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabeza(titulo)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' · Acadex'">Acadex</title>
+  <link rel="stylesheet" href="/panel.css">
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<header th:fragment="menu" class="topbar">
+  <a href="/" class="logo">Acadex</a>
+  <nav class="menu">
+    <span th:if="${usuarioActual != null}" th:text="${usuarioActual.nombreCompleto()} + ' (' + ${usuarioActual.rol} + ')'"></span>
+    <a th:if="${usuarioActual != null and usuarioActual.rol.name() == 'ADMIN'}" href="/admin">Panel Admin</a>
+    <a th:if="${usuarioActual != null and usuarioActual.rol.name() == 'ADMIN'}" href="/admin/usuarios">Usuarios</a>
+    <a th:if="${usuarioActual != null and usuarioActual.rol.name() == 'ADMIN'}" href="/admin/materias">Asignaturas</a>
+    <a th:if="${usuarioActual != null and usuarioActual.rol.name() == 'ADMIN'}" href="/admin/grupos">Grupos</a>
+    <a th:if="${usuarioActual != null and usuarioActual.rol.name() == 'ADMIN'}" href="/admin/matriculas">Matrículas</a>
+    <a th:if="${usuarioActual != null and usuarioActual.rol.name() == 'ADMIN'}" href="/admin/carga-academica">Carga académica</a>
+    <a th:if="${usuarioActual != null and usuarioActual.rol.name() == 'INSTRUCTOR'}" href="/instructor/asistencia">Asistencia</a>
+    <a th:if="${usuarioActual != null and usuarioActual.rol.name() == 'INSTRUCTOR'}" href="/instructor/calificaciones">Calificaciones</a>
+    <a th:if="${usuarioActual != null and usuarioActual.rol.name() == 'INSTRUCTOR'}" href="/instructor/indicadores">Indicadores</a>
+    <a th:if="${usuarioActual != null and usuarioActual.rol.name() == 'ESTUDIANTE'}" href="/estudiante/boletin">Mi boletín</a>
+    <a th:if="${usuarioActual != null}" href="/foros">Foros</a>
+    <form th:if="${usuarioActual != null}" th:action="@{/logout}" method="post" style="display:inline">
+      <button type="submit" class="btn btn-outline">Cerrar sesión</button>
+    </form>
+    <a th:if="${usuarioActual == null}" href="/login" class="btn btn-outline">Iniciar sesión</a>
+  </nav>
+</header>
+
+<div th:fragment="mensajes">
+  <p th:if="${mensaje}" class="ok-msg" th:text="${mensaje}"></p>
+  <p th:if="${error}" class="error-msg" th:text="${error}"></p>
+  <p th:if="${param.error}" class="error-msg">Usuario o contraseña incorrectos, o cuenta inactiva.</p>
+</div>
+
+<footer th:fragment="pie" class="pie"><p>Acadex · SENA ADSO Ficha 3230489</p></footer>
+</body>
+</html>

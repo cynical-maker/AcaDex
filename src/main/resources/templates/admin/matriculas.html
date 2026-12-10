@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Matrículas')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1>Matricular estudiante en un grupo</h1>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <form th:action="@{/admin/matriculas}" method="post">
+    <label>Estudiante
+      <select name="estudianteId"><option th:each="e : ${estudiantes}" th:value="${e.id}" th:text="${e.nombreCompleto()}"></option></select></label>
+    <label>Grupo
+      <select name="grupoId"><option th:each="g : ${grupos}" th:value="${g.id}" th:text="${g.codigoFicha} + ' — ' + ${g.nombreGrupo}"></option></select></label>
+    <button class="btn btn-primary">Matricular</button>
+  </form>
+  <ul><li th:each="m : ${lista}" th:text="${m.estudiante.nombreCompleto()} + ' → ' + ${m.grupo.codigoFicha}"></li></ul>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

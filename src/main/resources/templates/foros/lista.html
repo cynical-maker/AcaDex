@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Foros')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1>Foros (Acadex-Debate)</h1>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <form th:if="${usuarioActual.rol.name() == 'INSTRUCTOR'}" th:action="@{/foros}" method="post">
+    <label>Título <input name="titulo" required></label>
+    <label>Descripción <input name="descripcion"></label>
+    <label>Fecha límite <input type="datetime-local" name="fechaLimite" required></label>
+    <label>Carga
+      <select name="cargaId"><option th:each="c : ${misCargas}" th:value="${c.id}" th:text="${c.materia.nombreMateria} + ' · ' + ${c.grupo.codigoFicha}"></option></select></label>
+    <button class="btn btn-primary">Crear foro</button>
+  </form>
+  <ul>
+    <li th:each="f : ${foros}">
+      <a th:href="@{/foros/{id}(id=${f.id})}" th:text="${f.titulo}"></a>
+      <span th:text="${f.cerrado} ? '(cerrado)' : ''"></span>
+      · <span th:text="${f.carga.materia.nombreMateria}"></span>
+      · vence <span th:text="${f.fechaLimite}"></span>
+    </li>
+  </ul>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

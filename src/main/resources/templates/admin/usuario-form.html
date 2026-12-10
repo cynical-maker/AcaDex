@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Usuario')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1 th:text="${usuario.id == null} ? 'Nuevo usuario' : 'Editar usuario'"></h1>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <form th:action="@{/admin/usuarios}" th:object="${usuario}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <label>Documento <input th:field="*{documento}" required></label>
+    <label>Nombre <input th:field="*{nombre}" required></label>
+    <label>Apellido <input th:field="*{apellido}" required></label>
+    <label>Correo <input type="email" th:field="*{correo}" required></label>
+    <label>Rol
+      <select th:field="*{rol}"><option th:each="r : ${roles}" th:value="${r}" th:text="${r}"></option></select>
+    </label>
+    <label th:if="${usuario.id == null}">Contraseña temporal <input type="text" name="contraseniaTemporal" value="acadex123"></label>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+  </form>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

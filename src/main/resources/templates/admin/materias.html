@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Asignaturas')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main class="container">
+  <h1>Asignaturas</h1>
+  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <form th:action="@{/admin/materias}" th:object="${nueva}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <label>Nombre <input th:field="*{nombreMateria}" required></label>
+    <label>Descripción <input th:field="*{descripcion}"></label>
+    <button class="btn btn-primary">Guardar</button>
+  </form>
+  <ul>
+    <li th:each="m : ${lista}">
+      <span th:text="${m.nombreMateria} + ' — ' + ${m.descripcion}"></span>
+      <a th:href="@{/admin/materias/{id}/editar(id=${m.id})}">Editar</a>
+    </li>
+  </ul>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>
