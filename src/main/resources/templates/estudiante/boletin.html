@@ -19,7 +19,7 @@
         </tbody>
       </table>
     </div>
-    <p th:if="${filas.isEmpty()}">Aún no tienes materias asignadas.</p>
+    <p th:if="${filas.isEmpty()}" class="sin-datos">Aún no tienes materias asignadas.</p>
   </div>
 </main>
 <footer th:replace="~{fragmentos :: pie}"></footer>

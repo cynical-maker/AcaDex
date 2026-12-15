@@ -97,10 +97,18 @@ public class AdminController {
     }
 
     @PostMapping("/usuarios/{id}/inactivar")
-    public String inactivar(@PathVariable Long id) { usuarioService.inactivar(id); return "redirect:/admin/usuarios"; }
+    public String inactivar(@PathVariable Long id, RedirectAttributes ra) {
+        usuarioService.inactivar(id);
+        ra.addFlashAttribute("mensaje", "Usuario inactivado correctamente (ya no puede iniciar sesión)");
+        return "redirect:/admin/usuarios";
+    }
 
     @PostMapping("/usuarios/{id}/reactivar")
-    public String reactivar(@PathVariable Long id) { usuarioService.reactivar(id); return "redirect:/admin/usuarios"; }
+    public String reactivar(@PathVariable Long id, RedirectAttributes ra) {
+        usuarioService.reactivar(id);
+        ra.addFlashAttribute("mensaje", "Usuario reactivado correctamente");
+        return "redirect:/admin/usuarios";
+    }
 
     // ---- Asignaturas (RF-09) ----
     @GetMapping("/materias")
@@ -125,11 +133,13 @@ public class AdminController {
             ra.addFlashAttribute("error", "Ya existe una asignatura con ese nombre");
             return "redirect:/admin/materias";
         }
-        if (materia.getId() != null) { // editar (configurar, RF-09)
+        boolean editando = materia.getId() != null;
+        if (editando) { // editar (configurar, RF-09)
             Asignatura actual = materias.findById(materia.getId()).orElseThrow();
             actual.setNombreMateria(materia.getNombreMateria()); actual.setDescripcion(materia.getDescripcion());
             materias.save(actual);
         } else materias.save(materia);
+        ra.addFlashAttribute("mensaje", editando ? "Asignatura actualizada correctamente" : "Asignatura agregada correctamente");
         return "redirect:/admin/materias";
     }
 
@@ -156,11 +166,13 @@ public class AdminController {
             ra.addFlashAttribute("error", "Ya existe un grupo con ese código de ficha");
             return "redirect:/admin/grupos";
         }
-        if (grupo.getId() != null) { // editar (configurar, RF-10)
+        boolean editando = grupo.getId() != null;
+        if (editando) { // editar (configurar, RF-10)
             Grupo actual = grupos.findById(grupo.getId()).orElseThrow();
             actual.setCodigoFicha(grupo.getCodigoFicha()); actual.setNombreGrupo(grupo.getNombreGrupo());
             grupos.save(actual);
         } else grupos.save(grupo);
+        ra.addFlashAttribute("mensaje", editando ? "Grupo actualizado correctamente" : "Grupo agregado correctamente");
         return "redirect:/admin/grupos";
     }
 
@@ -180,6 +192,7 @@ public class AdminController {
         } else {
             matriculas.save(new MatriculaEstudiante(
                 usuarios.findById(estudianteId).orElseThrow(), grupos.findById(grupoId).orElseThrow()));
+            ra.addFlashAttribute("mensaje", "Estudiante matriculado correctamente");
         }
         return "redirect:/admin/matriculas";
     }
@@ -205,7 +218,7 @@ public class AdminController {
             c.getInstructor().getId().equals(instructorId) && c.getMateria().getId().equals(materiaId)
             && c.getGrupo().getId().equals(grupoId));
         if (duplicada) { ra.addFlashAttribute("error", "Esa carga académica ya existe"); }
-        else cargas.save(nueva);
+        else { cargas.save(nueva); ra.addFlashAttribute("mensaje", "Carga académica asignada correctamente"); }
         return "redirect:/admin/carga-academica";
     }
 }

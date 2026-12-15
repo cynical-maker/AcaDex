@@ -312,3 +312,52 @@ textarea { resize: vertical; min-height: 90px; }
   section { padding: 3rem 1.25rem; }
   .cta { padding: 2rem 1.25rem; border-radius: 14px; }
 }
+
+/* ===== Panel: acabado consistente en todas las vistas ===== */
+/* Capa final sobre las reglas anteriores: mismo lenguaje para admin,
+   instructor, estudiante y foros (tarjetas, tablas, mensajes, botones). */
+.container { padding-top: 1.75rem; padding-bottom: 3.5rem; }
+.card { padding: 1.75rem; }
+.card:hover { transform: none; border-color: var(--tinta); box-shadow: var(--sombra-hover); }
+.card > h1 { margin-bottom: 1.25rem; }
+.card .card { box-shadow: none; }
+
+/* Mensajes de confirmación / error: icono + borde de acento, imposibles de ignorar */
+.ok-msg, .error-msg {
+  display: flex; align-items: center; gap: .6rem;
+  font-weight: 600; border-left-width: 4px;
+}
+.ok-msg::before, .error-msg::before {
+  content: ""; flex-shrink: 0; width: 1.4rem; height: 1.4rem;
+  display: grid; place-items: center; border-radius: 50%;
+  color: #fff; font-size: .8rem; font-weight: 700; line-height: 1;
+}
+.ok-msg::before { content: "✓"; background: var(--verde); }
+.error-msg::before { content: "✕"; background: var(--rojo); }
+
+/* Tablas: marco redondeado que recorta, encabezado marcado y fila al pasar el cursor */
+.tabla-scroll {
+  border: 1px solid var(--linea); border-radius: var(--radius);
+  margin-bottom: 1.25rem; box-shadow: var(--sombra);
+}
+.tabla-scroll .tabla { border: none; border-radius: 0; }
+.tabla th { background: var(--azul-fondo); }
+.tabla tbody tr:hover td { background: var(--azul-fondo); }
+.tabla tbody tr.riesgo:hover td { background: var(--rojo-fondo); }
+.tabla input[type="number"] { width: 6.5rem; }
+
+/* Botones y filtros alineados con el resto del panel */
+.btn:active:not(:disabled) { transform: scale(.98); }
+.filtros { align-items: end; }
+.acciones { align-items: center; }
+input[type="radio"], input[type="checkbox"] { width: auto; }
+
+/* Barra superior: el botón de acceso nunca salta de línea */
+.menu .btn { white-space: nowrap; }
+.topbar .logo { flex-shrink: 0; }
+
+/* Login centrado sin estilos en línea */
+.login-main { display: grid; justify-items: center; padding: 2.5rem 1.5rem 4rem; }
+
+/* Estados vacíos */
+.sin-datos { color: var(--texto-suave); font-style: italic; }

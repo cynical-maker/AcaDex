@@ -26,7 +26,7 @@
     <form th:if="${usuarioActual != null}" th:action="@{/logout}" method="post" style="display:inline">
       <button type="submit" class="btn btn-outline">Cerrar sesión</button>
     </form>
-    <a th:if="${usuarioActual == null}" href="/login" class="btn btn-outline">Iniciar sesión</a>
+    <a th:if="${usuarioActual == null and esLogin != true}" href="/login" class="btn btn-outline">Iniciar sesión</a>
   </nav>
 </header>
 
