@@ -5,7 +5,7 @@
 <nav th:replace="~{fragmentos :: menu}"></nav>
 <main class="container login-main">
   <div class="login-caja">
-    <img src="/img/acadex-logo-claro.png" alt="Acadex" class="logo-img">
+    <span class="logo-marca" aria-hidden="true" style="margin:0 auto 1rem;">A</span>
     <h1>Iniciar sesión</h1>
     <div th:replace="~{fragmentos :: mensajes}"></div>
     <form th:action="@{/login}" method="post">

@@ -9,7 +9,7 @@
 </head>
 <body>
 <header th:fragment="menu" class="topbar">
-  <a href="/" class="logo">Acadex</a>
+  <a href="/" class="logo"><span class="logo-marca" aria-hidden="true">A</span> Acadex</a>
   <nav class="menu">
     <span th:if="${usuarioActual != null}" th:text="${usuarioActual.nombreCompleto()} + ' (' + ${usuarioActual.rol} + ')'"></span>
     <a th:if="${usuarioActual != null and usuarioActual.rol.name() == 'ADMIN'}" href="/admin">Panel Admin</a>
