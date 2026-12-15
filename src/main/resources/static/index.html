@@ -1,123 +1,625 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Acadex · Gestión académica</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acadex · Plataforma web de gestión académica</title>
+<meta name="description" content="Acadex centraliza asistencia, calificaciones por evidencias y foros por materia y grupo para administradores, instructores y estudiantes. Proyecto formativo SENA ADSO, ficha 3230489.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{
+  --azul:#2563EB; --azul-oscuro:#1E40AF; --verde:#16A34A; --rojo:#DC2626; --ambar:#F59E0B;
+  --texto:#111827; --suave:#4B5563; --fondo:#F3F4F6; --borde:#E5E7EB; --blanco:#FFFFFF;
+  --radio:16px; --sombra:0 18px 40px rgba(17,24,39,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;color:var(--texto);background:var(--blanco);line-height:1.6}
+a{color:var(--azul);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:999px;padding:12px 22px;border:2px solid transparent;cursor:pointer;font-size:15px}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--azul);color:#fff}
+.btn-primary:hover{background:var(--azul-oscuro)}
+.btn-outline{border-color:var(--azul);color:var(--azul);background:transparent}
+.btn-outline:hover{background:var(--azul);color:#fff}
+.btn-blanco{background:#fff;color:var(--azul-oscuro)}
+.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:#DBEAFE;color:var(--azul-oscuro)}
+/* Barra superior */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--texto)}
+.logo:hover{text-decoration:none}
+.logo-marca{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--azul),var(--azul-oscuro));color:#fff;display:grid;place-items:center;font-size:20px}
+.menu{display:flex;align-items:center;gap:26px;font-weight:600;font-size:15px}
+.menu a{color:var(--texto)}
+.menu-toggle{display:none}
+/* Portada */
+.hero{background:linear-gradient(180deg,#EFF6FF 0%,#FFFFFF 90%);padding:72px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--borde);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--azul-oscuro);box-shadow:0 2px 8px rgba(17,24,39,.06)}
+.punto{width:9px;height:9px;border-radius:50%;background:var(--verde)}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:20px 0 16px}
+h1 .resalte{color:var(--azul)}
+.lede{font-size:19px;color:var(--suave);max-width:56ch}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 34px}
+/* Maqueta del panel */
+.mock{background:#fff;border:1px solid var(--borde);border-radius:20px;box-shadow:var(--sombra);overflow:hidden}
+.mock-barra{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--borde);font-size:13px;color:var(--suave)}
+.mock-puntos{display:flex;gap:6px}
+.mock-puntos span{width:11px;height:11px;border-radius:50%}
+.mock-puntos span:nth-child(1){background:#EF4444}.mock-puntos span:nth-child(2){background:var(--ambar)}.mock-puntos span:nth-child(3){background:var(--verde)}
+.mock-rol{margin-left:auto;background:#111827;color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.06em}
+.mock-cuerpo{display:grid;grid-template-columns:1fr;min-height:300px}
+.mock-main{padding:20px}
+.mock-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.mock-kpis div{background:var(--fondo);border-radius:12px;padding:12px 14px}
+.mock-kpis small{display:block;color:var(--suave);font-size:12px;font-weight:600}
+.mock-kpis strong{font-size:22px}
+.mock-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--borde);border-radius:12px;margin-bottom:10px;font-size:14px;font-weight:600}
+.mock-fila.riesgo{border-color:#FECACA;background:#FEF2F2}
+.badge{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.badge-mal{background:#FEE2E2;color:#991B1B}
+.badge-ambar{background:#FEF3C7;color:#92400E}
+.badge-ok{background:#DCFCE7;color:#166534}
+.mock figcaption{padding:12px 18px;font-size:13px;color:var(--suave);border-top:1px solid var(--borde)}
+/* Secciones */
+section.bloque{padding:76px 0}
+section.gris{background:var(--fondo)}
+h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.015em;line-height:1.15;margin-bottom:10px}
+.sub{color:var(--suave);font-size:17px;max-width:70ch;margin-bottom:36px}
+h3{font-size:19px;margin:14px 0 8px}
+/* Pilares */
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pilar{border-radius:var(--radio);padding:26px;color:#fff}
+.pilar p{opacity:.92;font-size:15px}
+.pilar .tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.p-asistencia{background:linear-gradient(135deg,#2563EB,#1E40AF)}
+.p-notas{background:linear-gradient(135deg,#059669,#065F46)}
+.p-foros{background:linear-gradient(135deg,#D97706,#92400E)}
+/* Modulos */
+.modulos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.modulo{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:26px}
+.modulo:hover{box-shadow:var(--sombra);border-color:#BFDBFE}
+.modulo p{color:var(--suave);font-size:15px}
+.mod-icono{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:17px;background:var(--azul)}
+.ic-verde{background:var(--verde)} .ic-ambar{background:var(--ambar);color:#451A03} .ic-gris{background:#374151} .ic-rojo{background:var(--rojo)}
+/* Pasos + demo */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:44px}
+.paso{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:24px}
+.paso-num{width:36px;height:36px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+.demo{background:#111827;color:#fff;border-radius:20px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.demo h3{color:#fff;margin-top:0}
+.demo p{color:#D1D5DB;font-size:15px}
+.demo label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px;color:#E5E7EB}
+.demo input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid #374151;background:#1F2937;color:#fff;font-size:16px}
+.demo input[type=range]{width:100%;accent-color:var(--ambar)}
+.semafaro{background:#1F2937;border:1px solid #374151;border-radius:16px;padding:24px;text-align:center}
+.semafaro .resultado{font-size:24px;font-weight:800;margin:10px 0 6px}
+.semafaro .detalle{color:#D1D5DB;font-size:14px}
+.luzes{display:flex;justify-content:center;gap:10px;margin-bottom:8px}
+.luz{width:18px;height:18px;border-radius:50%;background:#374151}
+.luz.on-verde{background:var(--verde);box-shadow:0 0 14px var(--verde)}
+.luz.on-ambar{background:var(--ambar);box-shadow:0 0 14px var(--ambar)}
+.luz.on-rojo{background:var(--rojo);box-shadow:0 0 14px var(--rojo)}
+/* Roles */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tab-btn{border:2px solid var(--borde);background:#fff;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;font-size:15px;color:var(--texto)}
+.tab-btn[aria-selected=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.tab-panel{display:none;background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:30px}
+.tab-panel.activo{display:block}
+.tab-panel ul{list-style:none}
+.tab-panel li{padding:9px 0 9px 26px;position:relative;color:var(--suave);border-bottom:1px dashed var(--borde)}
+.tab-panel li::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--verde)}
+.tab-panel li:last-child{border-bottom:none}
+.rol-grande{font-size:15px}
+.rol-grande strong{display:block;font-size:26px;margin-bottom:8px;color:var(--azul-oscuro)}
+/* Diagramas */
+.diseno-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.figura{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);overflow:hidden}
+.figura img{width:100%;height:230px;object-fit:contain;object-position:top;background:#fff;padding:8px}
+.figura figcaption{padding:14px 18px;font-size:14px;color:var(--suave);border-top:1px solid var(--borde)}
+.figura figcaption strong{color:var(--texto);display:block;font-size:15px;margin-bottom:2px}
+/* Stack + equipo */
+.equipo{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.miembro{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:24px;text-align:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--azul),var(--verde));color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;margin:0 auto 12px}
+.miembro .rol{color:var(--azul-oscuro);font-weight:700;font-size:14px;margin-bottom:8px}
+.miembro p{color:var(--suave);font-size:14px}
+/* CTA + pie */
+.pie{border-top:1px solid var(--borde);padding:36px 0;color:var(--suave);font-size:14px}
+.pie-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.pie nav{display:flex;gap:22px;flex-wrap:wrap}
+@media (max-width:980px){
+  .hero-grid,.demo{grid-template-columns:1fr}
+  .pilares,.modulos,.diseno-grid,.pasos{grid-template-columns:repeat(2,1fr)}
+  .equipo{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .pilares,.modulos,.diseno-grid,.pasos,.equipo,  .menu{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:18px 24px;border-bottom:1px solid var(--borde)}
+  .menu-toggle:checked ~ .menu{display:flex}
+  .menu-btn{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--borde);border-radius:10px;cursor:pointer;font-weight:800}
+  section.bloque{padding:56px 0}
+  .hero{padding:44px 0 36px}
+}
+@media (min-width:641px){.menu-btn{display:none}}
+
+/* Paneles por rol (vista previa) */
+.panel-rol{max-width:860px;margin:0 auto}
+.panel-rol .mock-main{padding:22px}
+.panel-titulo{font-size:16px;font-weight:800;margin:6px 0 12px}
+.panel-titulo small{display:block;font-weight:500;color:var(--suave);font-size:13px}
+.fila{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--borde);border-radius:12px;margin-bottom:10px;font-size:14px;background:#fff}
+.fila .quien{min-width:0}
+.fila .quien strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fila .quien span{color:var(--suave);font-size:13px}
+.fila .derecha{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-size:12px;color:var(--suave);font-weight:700}
+.mini div{background:var(--fondo);border-radius:10px;padding:9px 6px}
+.mini b{display:block;font-size:16px;color:var(--texto)}
+.avat{width:38px;height:38px;border-radius:50%;background:#DBEAFE;color:var(--azul-oscuro);font-weight:800;display:grid;place-items:center;font-size:13px;flex:none}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+.accion{flex:1;min-width:120px;text-align:center;background:var(--azul);color:#fff;font-weight:700;font-size:14px;border-radius:12px;padding:12px 10px}
+.accion.sec{background:var(--fondo);color:var(--azul-oscuro);border:1px solid var(--borde)}
+.nota-vista{font-size:13px;color:var(--suave);margin-top:12px;text-align:center}
+
+/* Secciones de informacion */
+.dos-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tarjeta-info{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:26px}
+.tarjeta-info p{color:var(--suave);font-size:15px}
+.tabla-antes{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--borde);border-radius:var(--radio);overflow:hidden;font-size:15px}
+.tabla-antes th,.tabla-antes td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--borde);vertical-align:top}
+.tabla-antes th{background:#111827;color:#fff;width:22%}
+.tabla-antes td.antes{color:#991B1B;background:#FEF2F2;width:39%}
+.tabla-antes td.despues{color:#166534;background:#F0FDF4}
+.tabla-antes tr:last-child td,.tabla-antes tr:last-child th{border-bottom:none}
+details.faq{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px 22px;margin-bottom:14px}
+details.faq summary{font-weight:700;cursor:pointer;font-size:16px}
+details.faq p{color:var(--suave);margin-top:10px;font-size:15px}
+.formula{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:16px 20px;font-weight:700;text-align:center;margin:14px 0}
+@media (max-width:760px){.dos-cols{grid-template-columns:1fr}.tabla-antes th,.tabla-antes td{padding:10px 12px;font-size:14px}}
+</style>
 </head>
 <body>
-  <input type="checkbox" id="tema" class="tema-input" aria-label="Cambiar entre modo claro y oscuro">
-  <label for="tema" class="tema-btn"></label>
-
-
-  <header class="topbar">
-    <a href="#" class="logo">
-        <span class="logo-marca" aria-hidden="true">A</span>
-        Acadex
-    </a>
-    <nav class="menu">
-      <a href="#funciones">Funciones</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a href="#" class="logo"><img src="img/logo.png" alt="Acadex · Gestión académica" style="height:44px;width:auto;display:block"></a>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
+    <nav class="menu" aria-label="Navegación principal">
+      <a href="#modulos">Módulos</a>
       <a href="#como-funciona">Cómo funciona</a>
-      <a href="#roles">Para quién</a>
-      <a href="/login" class="btn btn-outline">Iniciar sesión</a>
+      <a href="#roles">Roles</a>
+      
+      <a href="#equipo">Equipo</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="/login" class="btn btn-primary" style="padding:9px 18px">Iniciar sesión</a>
     </nav>
-  </header>
+    <label for="menu-toggle" class="menu-btn" aria-hidden="true">≡</label>
+  </div>
+</header>
 
-  <main>
-    <!-- Portada -->
-    <section class="hero">
-      <div class="hero-text">
-        <span class="hero-badge"><span class="punto"></span> Proyecto formativo SENA · ADSO</span>
-        <h1>Asistencias, notas y comunicación en un solo lugar.</h1>
-        <p>Acadex ayuda a los docentes a registrar en minutos lo que antes tomaba horas, y avisa a tiempo cuando un estudiante empieza a quedarse atrás.</p>
+<main>
+  <!-- Portada -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><span class="punto"></span> Plataforma de gestión académica · SENA ADSO</span>
+        <h1>Tu institución académica, <span class="resalte">en un solo panel.</span></h1>
+        <p class="lede">Asistencia, calificaciones por evidencias con alertas de riesgo y foros por materia y grupo. Acadex centraliza la operación diaria de administradores, instructores y estudiantes, sin planillas sueltas ni mensajería externa.</p>
         <div class="hero-actions">
-          <a href="#como-funciona" class="btn btn-link">Ver cómo funciona</a>
+          <a href="/login" class="btn btn-primary">Ingresar a la plataforma</a>
+          <a href="#modulos" class="btn btn-outline">Explorar los módulos</a>
         </div>
       </div>
-
-      <!-- Vista previa de una planilla -->
-      <figure class="planilla">
-        <div class="planilla-barra">
-          <div class="planilla-puntos"><span></span><span></span><span></span></div>
-          <strong>acadex.edu.co/instructor/calificaciones</strong>
+      <figure class="mock" aria-label="Vista previa del panel del administrador de Acadex">
+        <div class="mock-barra">
+          <span class="mock-puntos"><span></span><span></span><span></span></span>
+          <strong>acadex.edu.co/admin</strong><span class="badge badge-ambar">Vista previa · No es el producto final</span>
+          <span class="mock-rol">ADMIN</span>
         </div>
-        <figcaption>Matemáticas · Grado 10-B</figcaption>
-        <table>
-          <thead>
-            <tr><th>Estudiante</th><th>Fallas</th><th>Promedio</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Laura Gómez</td><td>1</td><td><span class="nota ok">4.5</span></td></tr>
-            <tr><td>Andrés Pérez</td><td>2</td><td><span class="nota ok">3.9</span></td></tr>
-            <tr class="riesgo"><td>Camilo Ruiz</td><td>7</td><td><span class="nota mal">2.4</span></td></tr>
-            <tr><td>Sofía Herrera</td><td>0</td><td><span class="nota ok">4.2</span></td></tr>
-          </tbody>
-        </table>
-        <p class="alerta">Camilo Ruiz está en riesgo: 7 fallas y promedio bajo 3.0</p>
+        <div class="mock-cuerpo">
+          <div class="mock-main">
+                <div class="fila" style="border:none;padding:0 0 6px">
+                  <span class="avat">AD</span>
+                  <div class="quien"><strong>Administrador del sistema</strong><span>Controla usuarios, estructura académica y accesos</span></div>
+                </div>
+                <div class="mock-kpis">
+              <div><small>Usuarios</small><strong>128</strong></div>
+              <div><small>Estudiantes</small><strong>96</strong></div>
+              <div><small>Instructores</small><strong>14</strong></div>
+            </div>
+            <p class="panel-titulo">Estudiantes en riesgo<small>Lo que el panel resalta apenas inicia sesión</small></p>
+            <div class="mock-fila riesgo"><span>Camilo Ruiz · Grupo 10-B</span><span class="badge badge-mal">Promedio 2,4</span></div>
+            <div class="mock-fila"><span>Lucía Torres · Grupo 10-B</span><span class="badge badge-ambar">Fallas 18 %</span></div>
+            <div class="mock-fila"><span>Foro de Matemáticas · Grupo 10-B</span><span class="badge badge-ok">Abierto</span></div>
+            <div class="acciones" style="margin-bottom:0">
+              <span class="accion">+ Nuevo usuario</span>
+              <span class="accion sec">Foros</span>
+            </div>
+          </div>
+        </div>
+        <figcaption>Panel del administrador: cifras del periodo, estudiantes en riesgo y foros abiertos en un vistazo. Vista previa ilustrativa: aún no es el producto final.</figcaption>
       </figure>
-    </section>
+    </div>
+  </section>
 
-    <!-- Tres pilares -->
-    <section id="funciones" class="funciones">
-      <h2>Lo que puedes hacer con Acadex</h2>
+  <!-- Pilares -->
+  <section class="bloque" style="padding-top:8px">
+    <div class="wrap">
       <div class="pilares">
-        <article>
-          <div class="pilar-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-          <h3>Control de asistencia</h3>
-          <p>Toma lista en segundos desde el celular o el computador. Las fallas se suman solas y quedan visibles para todos los responsables.</p>
+        <article class="pilar p-asistencia">
+          <span class="tag">Acadex-Check</span>
+          <h3>Asistencia en un clic</h3>
+          <p>El instructor marca a todo el grupo en una pantalla; el porcentaje de fallas se calcula solo, por estudiante y asignatura.</p>
         </article>
-        <article>
-          <div class="pilar-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
-          <h3>Calificación por componentes</h3>
-          <p>Define el peso de quices, talleres y exámenes. Acadex calcula el promedio de cada estudiante a medida que registras las notas.</p>
+        <article class="pilar p-notas">
+          <span class="tag">Calificaciones</span>
+          <h3>Promedio al instante</h3>
+          <p>Desempeño, Conocimiento y Producto con promedio automático y alertas: rojo bajo 3,0; ámbar sobre 15 % de fallas.</p>
         </article>
-        <article>
-          <div class="pilar-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-          <h3>Foros temáticos</h3>
-          <p>Resuelve dudas y publica anuncios dentro de cada materia, sin depender de grupos de mensajería externos.</p>
+        <article class="pilar p-foros">
+          <span class="tag">Acadex-Debate</span>
+          <h3>Foros por materia y grupo</h3>
+          <p>Discusión académica con fecha límite, respuestas cronológicas y moderación reservada al instructor dueño del foro.</p>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Pasos -->
-    <section id="como-funciona" class="pasos">
+  <!-- El problema -->
+  <section class="bloque gris">
+    <div class="wrap">
+      <h2>El problema que resolvemos</h2>
+      <p class="sub">En muchas instituciones la asistencia se toma en papel, las notas se calculan a mano y la comunicación del grupo vive en aplicaciones de mensajería ajenas a la clase. El resultado: información dispersa y estudiantes en riesgo detectados demasiado tarde.</p>
+      <div class="dos-cols">
+        <article class="tarjeta-info">
+          <h3>Comunicación sin trazabilidad</h3>
+          <p>Las conversaciones de una materia o un grupo quedan fragmentadas en chats externos, sin vínculo con el grupo, sin fecha límite y sin moderación. Acadex las lleva a foros por materia y grupo, dentro de la misma plataforma donde vive el resto de la información académica.</p>
+        </article>
+        <article class="tarjeta-info">
+          <h3>Detección tardía del riesgo</h3>
+          <p>Un estudiante con promedio bajo o con fallas acumuladas suele identificarse cuando ya es difícil intervenir, porque notas y asistencia no se cruzan. Acadex cruza ambos datos automáticamente y resalta al estudiante con el motivo, apenas ocurre.</p>
+        </article>
+      </div>
+      <h3 style="margin-top:36px">Del papel a Acadex</h3>
+      <table class="tabla-antes" aria-label="Comparación entre el proceso tradicional y Acadex">
+        <tr><th>Proceso</th><th>Como se hace hoy</th><th>Con Acadex</th></tr>
+        <tr><td><strong>Asistencia</strong></td><td class="antes">Lista en papel o planilla; conteo manual de fallas al cierre del periodo.</td><td class="despues">Registro masivo en una pantalla y porcentaje de fallas actualizado al guardar.</td></tr>
+        <tr><td><strong>Calificaciones</strong></td><td class="antes">Promedio calculado a mano o en una hoja de cálculo aparte, propenso a errores.</td><td class="despues">Promedio automático por las tres evidencias, recalculado en el momento en que se guarda una nota.</td></tr>
+        <tr><td><strong>Alertas de riesgo</strong></td><td class="antes">El estudiante en riesgo se descubre al final, cuando intervenir ya es difícil.</td><td class="despues">Resaltado inmediato en el panel del instructor, distinguiendo riesgo por nota (rojo) y por fallas (ámbar).</td></tr>
+        <tr><td><strong>Comunicación</strong></td><td class="antes">Chats externos sin relación con la materia, sin moderación ni historial ordenado.</td><td class="despues">Foros por materia y grupo con fecha límite, respuestas cronológicas y moderación del instructor.</td></tr>
+        <tr><td><strong>Boletín</strong></td><td class="antes">El estudiante conoce sus notas semanas después, al cierre del periodo.</td><td class="despues">Boletín digital en tiempo real: evidencias, promedio y fallas siempre actualizados.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Modulos -->
+  <section id="modulos" class="bloque gris">
+    <div class="wrap">
+      <h2>Todo el ciclo académico, en una plataforma</h2>
+      <p class="sub">Cinco módulos construidos sobre una única estructura académica: usuarios, asignaturas, grupos, matrículas y carga académica.</p>
+      <div class="modulos">
+        <article class="modulo">
+          <div class="mod-icono ic-gris">SE</div>
+          <h3>Seguridad por roles</h3>
+          <p>Inicio de sesión con contraseñas cifradas (BCrypt), un único rol por usuario y rutas protegidas según el panel: un estudiante en la zona de administración recibe acceso denegado.</p>
+        </article>
+        <article class="modulo">
+          <div class="mod-icono">AD</div>
+          <h3>Administración</h3>
+          <p>Registro, edición e inactivación de usuarios —nunca se borra el historial—, asignaturas y grupos con códigos únicos, matrículas sin duplicados y la carga académica de cada instructor.</p>
+        </article>
+        <article class="modulo">
+          <div class="mod-icono ic-verde">AS</div>
+          <h3>Asistencia · Acadex-Check</h3>
+          <p>Registro masivo por carga y fecha con PRESENTE por defecto: solo se marcan las excepciones (FALLA o EXCUSA) y el indicador de inasistencia se recalcula al guardar.</p>
+        </article>
+        <article class="modulo">
+          <div class="mod-icono ic-rojo">CA</div>
+          <h3>Calificaciones e indicadores</h3>
+          <p>Cuadrícula por tres evidencias de 0,0 a 5,0 con promedio en tiempo real. La alerta de nota baja es roja; la de fallas, ámbar, para distinguir el motivo del riesgo de un vistazo.</p>
+        </article>
+        <article class="modulo">
+          <div class="mod-icono">BO</div>
+          <h3>Boletín digital</h3>
+          <p>Cada estudiante consulta su estado académico actualizado: evidencias, promedio y porcentaje de fallas por asignatura, sin esperar al cierre del periodo.</p>
+        </article>
+        <article class="modulo">
+          <div class="mod-icono ic-ambar">FO</div>
+          <h3>Foros · Acadex-Debate</h3>
+          <p>Foros por materia y grupo con título, descripción y fecha límite. Solo participan los matriculados; el foro cerrado o vencido conserva el historial pero ya no acepta respuestas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona + demo -->
+  <section id="como-funciona" class="bloque">
+    <div class="wrap">
       <h2>Cómo funciona</h2>
-      <ol>
-        <li><strong>Registra</strong> la asistencia y las notas de cada clase.</li>
-        <li><strong>Acadex calcula</strong> promedios y fallas acumuladas al instante.</li>
-        <li><strong>Recibe alertas</strong> cuando un estudiante entra en riesgo de perder o desertar.</li>
-      </ol>
-    </section>
+      <p class="sub">Tres pasos para el instructor, cero cálculos manuales. El propio sistema cruza notas y asistencia para decirle quién necesita atención y por qué.</p>
+      <div class="pasos">
+        <article class="paso">
+          <div class="paso-num">1</div>
+          <h3>Registra</h3>
+          <p>Toma la asistencia del grupo y digita las notas por evidencia de cada estudiante, en una sola operación por pantalla.</p>
+        </article>
+        <article class="paso">
+          <div class="paso-num">2</div>
+          <h3>Acadex calcula</h3>
+          <p>El promedio final y el porcentaje de inasistencia se actualizan al guardar, sin intervención manual ni hojas de cálculo.</p>
+        </article>
+        <article class="paso">
+          <div class="paso-num">3</div>
+          <h3>Actúa a tiempo</h3>
+          <p>Los estudiantes en riesgo aparecen resaltados en el panel, con el motivo: promedio bajo, fallas excesivas o ambos.</p>
+        </article>
+      </div>
 
-    <!-- Roles -->
-    <section id="roles" class="roles">
-      <h2>Una vista para cada persona</h2>
-      <dl>
-        <div><dt>Docentes</dt><dd>Toman lista, califican y moderan los foros de sus materias.</dd></div>
-        <div><dt>Estudiantes</dt><dd>Consultan sus notas, fallas y anuncios en cualquier momento.</dd></div>
-        <div><dt>Coordinación</dt><dd>Ven el panorama de toda la institución y los casos en riesgo.</dd></div>
-      </dl>
-    </section>
+      <div class="demo" aria-label="Demostración interactiva de las alertas de riesgo">
+        <div>
+          <h3>Prueba las alertas de riesgo</h3>
+          <p>Así trabaja el motor de indicadores de Acadex: mueve los valores y observa cómo cambia el estado del estudiante.</p>
+          <label for="promedio">Promedio del estudiante (0,0 a 5,0): <strong id="promedio-valor">3,8</strong></label>
+          <input type="number" id="promedio" min="0" max="5" step="0.1" value="3.8">
+          <label for="fallas">Inasistencia acumulada (%): <strong id="fallas-valor">8 %</strong></label>
+          <input type="range" id="fallas" min="0" max="100" value="8">
+        </div>
+        <div class="semafaro" role="status" aria-live="polite">
+          <div class="luzes"><span class="luz" id="luz-verde"></span><span class="luz" id="luz-ambar"></span><span class="luz" id="luz-rojo"></span></div>
+          <div class="resultado" id="demo-resultado">Al día</div>
+          <p class="detalle" id="demo-detalle">Promedio 3,8 y fallas del 8 %: sin riesgo académico.</p>
+        </div>
+      </div>
+      <div class="pasos" style="margin-top:28px;margin-bottom:0">
+        <article class="paso">
+          <div class="paso-num">÷</div>
+          <h3>El promedio</h3>
+          <div class="formula">(Desempeño + Conocimiento + Producto) ÷ 3</div>
+          <p>Se calcula con las evidencias que tengan nota registrada. Si una evidencia está vacía, el promedio se obtiene con las que sí están diligenciadas.</p>
+        </article>
+        <article class="paso">
+          <div class="paso-num">%</div>
+          <h3>El % de fallas</h3>
+          <div class="formula">(Clases con FALLA ÷ Total de clases) × 100</div>
+          <p>Las excusas no suman. El porcentaje se recalcula cada vez que se guarda una asistencia, por estudiante y por asignatura.</p>
+        </article>
+        <article class="paso">
+          <div class="paso-num">!</div>
+          <h3>La alerta</h3>
+          <div class="formula">Promedio &lt; 3,0 &nbsp;·&nbsp; Fallas &gt; 15 %</div>
+          <p>Un promedio de 3,0 exacto o un 15 % exacto de fallas <strong>no</strong> marcan riesgo: los límites son estrictos, como viste en la demo de arriba.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <!-- Llamado a la acción -->
-    <section class="cta">
-      <h2>Empieza este periodo con todo organizado.</h2>
-      <a href="#funciones" class="btn btn-primary">Explorar funciones</a>
-    </section>
-  </main>
+  <!-- Roles -->
+  <section id="roles" class="bloque gris">
+    <div class="wrap">
+      <h2>Un panel para cada persona</h2>
+      <p class="sub">Cada usuario ve únicamente lo que su rol le permite, en la interfaz y en el servidor.</p>
+      <div class="tabs" role="tablist" aria-label="Paneles por rol">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="admin" id="tab-admin">Administración</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="instructor" id="tab-instructor">Instructor</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="estudiante" id="tab-estudiante">Estudiante</button>
+      </div>
+      <div class="tab-panel activo" data-panel="admin" role="tabpanel" aria-labelledby="tab-admin">
+        <div class="panel-rol">
+          <figure class="mock" aria-label="Vista previa del panel del administrador">
+            <div class="mock-barra"><span class="mock-puntos"><span></span><span></span><span></span></span><strong>acadex.edu.co/admin</strong> <span class="badge badge-ambar">Vista previa · No es el producto final</span><span class="mock-rol">ADMIN</span></div>
+            <div class="mock-cuerpo">
+              <div class="mock-main">
+                <div class="fila" style="border:none;padding:0 0 6px">
+                  <span class="avat">AD</span>
+                  <div class="quien"><strong>Administrador del sistema</strong><span>Controla usuarios, estructura académica y accesos</span></div>
+                </div>
+                <div class="mock-kpis">
+                  <div><small>Usuarios</small><strong>128</strong></div>
+                  <div><small>Estudiantes</small><strong>96</strong></div>
+                  <div><small>Instructores</small><strong>14</strong></div>
+                </div>
+                <p class="panel-titulo">Usuarios recientes<small>Datos, rol y estado de cada cuenta</small></p>
+                <div class="fila"><span class="avat">CR</span><div class="quien"><strong>Camilo Ruiz</strong><span>Estudiante · Grupo 10-B</span></div><div class="derecha"><span class="badge badge-ok">Activo</span></div></div>
+                <div class="fila"><span class="avat">LT</span><div class="quien"><strong>Lucía Torres</strong><span>Estudiante · Grupo 10-B</span></div><div class="derecha"><span class="badge badge-ok">Activa</span></div></div>
+                <div class="fila"><span class="avat">PM</span><div class="quien"><strong>Profe. Marta Díaz</strong><span>Instructora · Matemáticas</span></div><div class="derecha"><span class="badge badge-ok">Activa</span></div></div>
+                <p class="panel-titulo">Accesos frecuentes</p>
+                <div class="acciones" style="margin-bottom:0">
+                  <span class="accion">+ Nuevo usuario</span><span class="accion sec">Foros</span><span class="accion sec">Grupos</span><span class="accion sec">Matrículas</span><span class="accion sec">Carga académica</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <p class="nota-vista">Esto es lo que ve el administrador al iniciar sesión: la estructura académica completa y las cuentas, sin entrar a ningún otro módulo.</p>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="instructor" role="tabpanel" aria-labelledby="tab-instructor">
+        <div class="panel-rol">
+          <figure class="mock" aria-label="Vista previa del panel del instructor">
+            <div class="mock-barra"><span class="mock-puntos"><span></span><span></span><span></span></span><strong>acadex.edu.co/instructor</strong> <span class="badge badge-ambar">Vista previa · No es el producto final</span><span class="mock-rol">INSTRUCTOR</span></div>
+            <div class="mock-cuerpo">
+              <div class="mock-main">
+                <div class="fila" style="border:none;padding:0 0 6px">
+                  <span class="avat">MD</span>
+                  <div class="quien"><strong>Profe. Marta Díaz</strong><span>Instructora de Matemáticas · Solo mis grupos asignados</span></div>
+                </div>
+                <div class="mock-kpis">
+                  <div><small>Mis cargas</small><strong>3</strong></div>
+                  <div><small>Estudiantes</small><strong>84</strong></div>
+                  <div><small>En riesgo</small><strong>4</strong></div>
+                </div>
+                <p class="panel-titulo">Asistencia de hoy<small>Matemáticas · Grupo 10-B · Lista lista para marcar</small></p>
+                <div class="acciones">
+                  <span class="accion">Tomar asistencia</span><span class="accion sec">Calificaciones</span><span class="accion sec">Estudiantes en riesgo</span>
+                </div>
+                <p class="panel-titulo">Alertas de riesgo<small>El motivo se distingue por color</small></p>
+                <div class="fila"><span class="avat">CR</span><div class="quien"><strong>Camilo Ruiz</strong><span>Matemáticas · Grupo 10-B</span></div><div class="derecha"><span class="badge badge-mal">Promedio 2,4</span><span class="badge badge-ambar">Fallas 18 %</span></div></div>
+                <div class="fila"><span class="avat">LT</span><div class="quien"><strong>Lucía Torres</strong><span>Matemáticas · Grupo 10-B</span></div><div class="derecha"><span class="badge badge-ambar">Fallas 21 %</span></div></div>
+                <div class="fila"><span class="avat">DV</span><div class="quien"><strong>Foro de Matemáticas</strong><span>3 respuestas nuevas · vence el viernes</span></div><div class="derecha"><span class="badge badge-ok">Abierto</span></div></div>
+              </div>
+            </div>
+          </figure>
+          <p class="nota-vista">Esto es lo que ve el instructor: solo sus materias y grupos, la asistencia del día y quién está en riesgo y por qué.</p>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="estudiante" role="tabpanel" aria-labelledby="tab-estudiante">
+        <div class="panel-rol">
+          <figure class="mock" aria-label="Vista previa del boletín del estudiante">
+            <div class="mock-barra"><span class="mock-puntos"><span></span><span></span><span></span></span><strong>acadex.edu.co/estudiante/boletin</strong> <span class="badge badge-ambar">Vista previa · No es el producto final</span><span class="mock-rol">ESTUDIANTE</span></div>
+            <div class="mock-cuerpo">
+              <div class="mock-main">
+                <div class="fila" style="border:none;padding:0 0 6px">
+                  <span class="avat">CR</span>
+                  <div class="quien"><strong>Camilo Ruiz</strong><span>Estudiante · Grupo 10-B</span></div>
+                </div>
+                <p class="panel-titulo">Mi boletín<small>Actualizado en tiempo real: solo muestra mi información</small></p>
+                <div class="fila">
+                  <div class="quien"><strong>Matemáticas</strong><span>Grupo 10-B</span></div>
+                  <div class="derecha"><div class="mini"><div>Desempeño<b>3,1</b></div><div>Conocimiento<b>2,4</b></div><div>Producto<b>2,8</b></div></div></div>
+                </div>
+                <div class="fila"><span class="quien"><strong>Promedio de Matemáticas</strong><span style="color:var(--suave);font-size:13px">Media de las tres evidencias</span></span><div class="derecha"><span class="badge badge-mal">2,8 · Bajo 3,0</span></div></div>
+                <div class="fila"><span class="quien"><strong>Inasistencia acumulada</strong><span style="color:var(--suave);font-size:13px">Fallas sobre el total de clases</span></span><div class="derecha"><span class="badge badge-ambar">18 %</span></div></div>
+                <div class="fila"><span class="avat">DV</span><div class="quien"><strong>Foro de Matemáticas</strong><span>Espacio de discusión de mi grupo</span></div><div class="derecha"><span class="badge badge-ok">Participar</span></div></div>
+              </div>
+            </div>
+          </figure>
+          <p class="nota-vista">Esto es lo que ve el estudiante: su boletín con evidencias, promedio y fallas, y los foros de sus propios grupos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <footer class="pie">
-    <p>© 2026 Acadex. Proyecto de gestión académica.</p>
-    <nav>
-      <a href="#">Términos</a>
-      <a href="#">Privacidad</a>
-      <a href="#">Contacto</a>
-    </nav>
-  </footer>
+  <!-- Preguntas frecuentes -->
+  <section id="preguntas" class="bloque">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <p class="sub">Lo que suele preguntar quien entra por primera vez a la plataforma.</p>
+      <details class="faq">
+        <summary>¿Quién puede ver mis notas y mi boletín?</summary>
+        <p>Solo tú y tu instructor. Cada estudiante consulta únicamente su propia información académica, y cada instructor ve únicamente las materias y los grupos que tiene asignados. El sistema valida el rol en cada pantalla y en cada petición al servidor.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Qué pasa si un estudiante queda en riesgo?</summary>
+        <p>Aparece resaltado en el panel de su instructor: en rojo si su promedio baja de 3,0 y en ámbar si sus fallas superan el 15 %. La alerta indica el motivo, para que el instructor intervenga a tiempo y no al cierre del periodo.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Puedo corregir una asistencia o una nota ya registrada?</summary>
+        <p>Sí. El instructor puede editar las notas de cualquier evidencia, y el promedio y el boletín se actualizan en el momento. En asistencia, guardar de nuevo la misma fecha corrige el registro sin duplicarlo.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Los foros son abiertos para toda la institución?</summary>
+        <p>No. Cada foro pertenece a una materia y un grupo, y solo lo ven y participan los estudiantes matriculados en ese grupo junto con el instructor dueño. Cuando el foro se cierra o vence su fecha límite, el historial sigue visible pero ya no acepta respuestas.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Qué pasa con la cuenta de un estudiante inactivo?</summary>
+        <p>La cuenta se inactiva, no se elimina: esa persona ya no puede iniciar sesión, pero su historial de notas y asistencia se conserva íntegro. Si regresa, su cuenta simplemente se reactiva.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Esto ya es el producto final?</summary>
+        <p>No. Los paneles que ves en esta página son vistas previas ilustrativas del diseño: muestran lo que verá cada rol, con datos de ejemplo. El sistema se encuentra en validación por cortes de entrega y seguirá creciendo a partir de esa base.</p>
+      </details>
+    </div>
+  </section>
 
+  <!-- Stack y equipo -->
+  <section id="equipo" class="bloque gris">
+    <div class="wrap">
+      <h2>Equipo Acadex</h2>
+      <p class="sub">Las cuatro personas detrás del proyecto, con el módulo que lidera cada una.</p>
+      <div class="equipo">
+        <article class="miembro">
+          <span class="avatar">MM</span>
+          <h3>Michael Morales</h3>
+          <p class="rol">Líder del proyecto · Backend</p>
+          <p>Seguridad y acceso, calificaciones e indicadores. <a href="https://github.com/cynical-maker" target="_blank" rel="noopener">@cynical-maker</a></p>
+        </article>
+        <article class="miembro">
+          <span class="avatar">EC</span>
+          <h3>Erick Cantillo</h3>
+          <p class="rol">Módulo de Administración</p>
+          <p>Usuarios, asignaturas, grupos, matrículas y carga académica. <a href="https://github.com/Erickxz6" target="_blank" rel="noopener">@Erickxz6</a></p>
+        </article>
+        <article class="miembro">
+          <span class="avatar">SC</span>
+          <h3>Stiven Conrado</h3>
+          <p class="rol">Asistencia y Boletín</p>
+          <p>Acadex-Check y boletín digital del estudiante. <a href="https://github.com/stivenconrado12-prog" target="_blank" rel="noopener">@stivenconrado12-prog</a></p>
+        </article>
+        <article class="miembro">
+          <span class="avatar">AG</span>
+          <h3>Aris Guerrero</h3>
+          <p class="rol">Foros, diseño y diagramas</p>
+          <p>Acadex-Debate, prototipo y modelado UML. <a href="https://github.com/guerrerobossa" target="_blank" rel="noopener">@guerrerobossa</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap pie-in">
+    <div>
+      <p><strong style="color:var(--texto);font-size:16px">Acadex</strong></p>
+      <p>Plataforma web de gestión académica</p>
+    </div>
+    <div>
+      <p><strong style="color:var(--texto)">Proyecto formativo SENA</strong></p>
+      <p>Tecnología en Análisis y Desarrollo de Software · Ficha 3230489</p>
+      <p>Centro de Comercio y Servicios, Regional Bolívar</p>
+      <p>Instructor: Juan Carlos Ceballos Mendoza · 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Demo de alertas de riesgo (RN-08): promedio < 3.0 o fallas > 15 %
+  var prom = document.getElementById('promedio');
+  var fall = document.getElementById('fallas');
+  var res = document.getElementById('demo-resultado');
+  var det = document.getElementById('demo-detalle');
+  var lv = document.getElementById('luz-verde'), la = document.getElementById('luz-ambar'), lr = document.getElementById('luz-rojo');
+  function fmt(n) { return n.toFixed(1).replace('.', ','); }
+  function actualizar() {
+    var p = parseFloat(prom.value), f = parseFloat(fall.value);
+    if (isNaN(p)) p = 0;
+    p = Math.min(5, Math.max(0, p));
+    document.getElementById('promedio-valor').textContent = fmt(p);
+    document.getElementById('fallas-valor').textContent = Math.round(f) + ' %';
+    lv.className = la.className = lr.className = 'luz';
+    var riesgoNota = p < 3.0, riesgoFallas = f > 15;
+    if (riesgoNota && riesgoFallas) {
+      lr.className = 'luz on-rojo'; res.textContent = 'Riesgo alto';
+      det.textContent = 'Promedio ' + fmt(p) + ' (menor que 3,0) y fallas del ' + Math.round(f) + ' % (mayores que 15 %). Intervención inmediata.';
+    } else if (riesgoNota) {
+      lr.className = 'luz on-rojo'; res.textContent = 'Riesgo por nota';
+      det.textContent = 'Promedio ' + fmt(p) + ', menor que la nota mínima de 3,0. El panel lo resalta en rojo.';
+    } else if (riesgoFallas) {
+      la.className = 'luz on-ambar'; res.textContent = 'Riesgo por fallas';
+      det.textContent = 'Inasistencia del ' + Math.round(f) + ' %, mayor que el 15 % permitido. El panel lo resalta en ámbar.';
+    } else {
+      lv.className = 'luz on-verde'; res.textContent = 'Al día';
+      det.textContent = 'Promedio ' + fmt(p) + ' y fallas del ' + Math.round(f) + ' %: sin riesgo académico.';
+    }
+  }
+  prom.addEventListener('input', actualizar);
+  fall.addEventListener('input', actualizar);
+  actualizar();
+
+  // Pestañas de roles
+  var botones = document.querySelectorAll('.tab-btn');
+  var paneles = document.querySelectorAll('.tab-panel');
+  botones.forEach(function (b) {
+    b.addEventListener('click', function () {
+      botones.forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+      paneles.forEach(function (x) { x.classList.remove('activo'); });
+      b.setAttribute('aria-selected', 'true');
+      document.querySelector('[data-panel="' + b.dataset.tab + '"]').classList.add('activo');
+    });
+  });
+})();
+</script>
 </body>
 </html>
