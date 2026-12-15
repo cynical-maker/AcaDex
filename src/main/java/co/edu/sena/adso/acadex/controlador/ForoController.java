@@ -67,6 +67,7 @@ public class ForoController {
         if (yo().getRol() != Rol.INSTRUCTOR) { ra.addFlashAttribute("error", "Solo el instructor crea foros"); return "redirect:/foros"; }
         foros.save(new Foro(titulo, descripcion, LocalDateTime.parse(fechaLimite.replace("T", "T")),
             cargas.findById(cargaId).orElseThrow()));
+        ra.addFlashAttribute("mensaje", "Foro creado correctamente");
         return "redirect:/foros";
     }
 
@@ -96,6 +97,7 @@ public class ForoController {
             ra.addFlashAttribute("error", "Este foro está cerrado o vencido: no acepta respuestas (RF-24)");
         } else {
             comentarios.save(new ComentarioForo(contenido, foro, yo()));
+            ra.addFlashAttribute("mensaje", "Comentario publicado correctamente");
         }
         return "redirect:/foros/" + id;
     }
@@ -108,6 +110,7 @@ public class ForoController {
             return "redirect:/foros";
         }
         foro.setCerrado(true); foros.save(foro); // RF-24: historial sigue visible
+        ra.addFlashAttribute("mensaje", "Foro cerrado correctamente");
         return "redirect:/foros/" + id;
     }
 
@@ -118,6 +121,7 @@ public class ForoController {
             ra.addFlashAttribute("error", "Solo el instructor dueño del foro puede moderar (RF-25)");
         } else {
             comentarios.deleteById(comentarioId); // RF-25
+            ra.addFlashAttribute("mensaje", "Comentario eliminado correctamente");
         }
         return "redirect:/foros/" + foroId;
     }
