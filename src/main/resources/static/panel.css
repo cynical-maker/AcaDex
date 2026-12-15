@@ -122,3 +122,76 @@
   .salir { margin-top: 0; }
   .vistas { padding: 1.75rem 1.25rem; }
 }
+
+/* ===== Vistas reales (Thymeleaf): contenedor, formularios y tablas ===== */
+/* Las plantillas usan .container y tablas/formularios sin clase propia; estos
+   estilos comparten el mismo lenguaje visual de .vistas/.tabla del prototipo. */
+.container {
+  max-width: var(--ancho); margin: 0 auto; padding: 2rem 1.5rem 4rem;
+  display: grid; gap: 1.25rem; align-content: start;
+}
+.container h1 { font-size: 1.8rem; }
+
+/* Formularios: etiquetas en columna sobre su campo, en fila si caben */
+.container form:not([style*="inline"]) {
+  display: flex; flex-wrap: wrap; gap: .9rem; align-items: end;
+  max-width: 46rem;
+}
+.container label { display: grid; gap: .3rem; font-weight: 500; min-width: 12rem; }
+.container label input, .container label select, .container label textarea { min-width: 0; }
+.container form .btn { margin-top: 0; }
+
+/* Login: tarjeta centrada (mismo .login-caja del prototipo) */
+.login-wrap { justify-items: center; padding-top: 4rem; }
+.login-wrap .login-caja { width: 100%; }
+.login-wrap form:not([style*="inline"]) { display: grid; max-width: none; }
+.login-wrap label { min-width: 0; }
+
+/* Tablas de las vistas (admin, instructor, boletín) */
+.container table {
+  width: 100%; border-collapse: collapse;
+  background: var(--hoja); border: 1px solid var(--linea);
+}
+.container th, .container td { padding: .6rem; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: middle; }
+.container th { color: var(--suave); font-weight: 500; }
+.container table input[type="number"] { width: 5.5rem; }
+.container table select, .container table input[type="checkbox"],
+.container table input[type="radio"] { width: auto; }
+.container tr.riesgo td { background: var(--rojo-fondo); }
+
+/* Botones sin clase .btn (p. ej. Inactivar, Eliminar comentario) */
+.container button:not(.btn) {
+  font: inherit; cursor: pointer; background: var(--hoja); color: var(--texto);
+  border: 1px solid var(--linea); border-radius: 8px; padding: .4rem .8rem;
+}
+.container button:not(.btn):hover { border-color: var(--tinta); color: var(--tinta); }
+
+/* Mensajes de éxito/error (fragmento mensajes) */
+.ok-msg, .error-msg {
+  max-width: 46rem; padding: .75rem 1rem; border-radius: 8px; margin: 0;
+}
+.ok-msg { background: var(--hoja); border-left: 4px solid var(--verde); color: var(--verde); }
+.error-msg { background: var(--rojo-fondo); border-left: 4px solid var(--rojo); color: var(--rojo); }
+
+/* Panel principal: lista de accesos como tarjetas */
+.accesos-panel { list-style: none; display: grid; gap: .6rem; max-width: 46rem; }
+.accesos-panel li {
+  background: var(--hoja); border: 1px solid var(--linea);
+  border-radius: 8px; padding: .9rem 1.1rem;
+}
+.accesos-panel li:hover { border-color: var(--tinta); }
+.accesos-panel a { font-weight: 700; color: var(--tinta); }
+.accesos-panel span { color: var(--suave); font-size: .9rem; }
+
+/* Indicadores y comentarios de foros */
+.alerta-nota, .alerta-fallas {
+  display: inline-block; padding: .15rem .6rem; margin: .15rem 0;
+  border-radius: 999px; background: var(--rojo-fondo); color: var(--rojo);
+  font-size: .85rem; font-weight: 500;
+}
+.comentario {
+  background: var(--hoja); border: 1px solid var(--linea);
+  border-radius: 8px; padding: 1rem 1.2rem; display: grid; gap: .4rem;
+  max-width: 46rem;
+}
+.comentario p { margin: 0; }
