@@ -107,3 +107,6 @@ Los diagramas y demás documentación del proyecto se manejan en las carpetas de
 - RN-08 Riesgo: promedio < 3.0 (rojo) o % fallas > 15% (ámbar)
 - RN-09/RN-10 Foro por materia+grupo, con cierre y fecha límite
 - RN-12 Matrícula única estudiante+grupo
+
+
+
