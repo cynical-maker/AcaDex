@@ -4,30 +4,36 @@
 <body>
 <nav th:replace="~{fragmentos :: menu}"></nav>
 <main class="container">
-  <h1>Indicadores de riesgo</h1>
-  <div th:replace="~{fragmentos :: mensajes}"></div>
-  <form method="get" th:action="@{/instructor/indicadores}">
-    <label>Carga
-      <select name="cargaId">
-        <option th:each="c : ${misCargas}" th:value="${c.id}" th:selected="${c.id == cargaId}"
-                th:text="${c.materia.nombreMateria} + ' · ' + ${c.grupo.codigoFicha}"></option>
-      </select></label>
-    <button class="btn btn-primary">Ver indicadores</button>
-  </form>
-  <table th:if="${matriculas != null}">
-    <thead><tr><th>Estudiante</th><th>Promedio</th><th>% fallas</th><th>Alerta</th></tr></thead>
-    <tbody>
-      <tr th:each="m : ${matriculas}">
-        <td th:text="${m.estudiante.nombreCompleto()}"></td>
-        <td th:text="${promedios.get(m.id)}"></td>
-        <td th:text="${porcentajeFallas.get(m.id)} + '%'"></td>
-        <td>
-          <span th:if="${promedios.get(m.id) != null and promedios.get(m.id) < 3.0}" class="alerta-nota">Nota baja (&lt; 3.0)</span>
-          <span th:if="${porcentajeFallas.get(m.id) > 15.0}" class="alerta-fallas">Fallas &gt; 15%</span>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="card">
+    <h1>Indicadores de riesgo</h1>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <form method="get" th:action="@{/instructor/indicadores}" class="filtros">
+      <div class="form-group">
+        <label for="cargaId">Carga</label>
+        <select id="cargaId" name="cargaId">
+          <option th:each="c : ${misCargas}" th:value="${c.id}" th:selected="${c.id == cargaId}"
+                  th:text="${c.materia.nombreMateria} + ' · ' + ${c.grupo.codigoFicha}"></option>
+        </select>
+      </div>
+      <button class="btn btn-primary">Ver indicadores</button>
+    </form>
+    <div class="tabla-scroll" th:if="${matriculas != null}">
+      <table class="tabla">
+        <thead><tr><th>Estudiante</th><th>Promedio</th><th>% fallas</th><th>Alerta</th></tr></thead>
+        <tbody>
+          <tr th:each="m : ${matriculas}">
+            <td th:text="${m.estudiante.nombreCompleto()}"></td>
+            <td th:text="${promedios.get(m.id)}"></td>
+            <td th:text="${porcentajeFallas.get(m.id)} + '%'"></td>
+            <td>
+              <span th:if="${promedios.get(m.id) != null and promedios.get(m.id) < 3.0}" class="badge badge-mal">Nota baja (&lt; 3.0)</span>
+              <span th:if="${porcentajeFallas.get(m.id) > 15.0}" class="badge badge-mal">Fallas &gt; 15%</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </main>
 <footer th:replace="~{fragmentos :: pie}"></footer>
 </body>

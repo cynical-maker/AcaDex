@@ -4,27 +4,32 @@
 <body>
 <nav th:replace="~{fragmentos :: menu}"></nav>
 <main class="container">
-  <h1 th:text="${foro.titulo}"></h1>
-  <p th:text="${foro.descripcion}"></p>
-  <p>Estado: <span th:text="${foro.cerrado} ? 'Cerrado' : 'Abierto'"></span> · Vence: <span th:text="${foro.fechaLimite}"></span></p>
-  <div th:replace="~{fragmentos :: mensajes}"></div>
+  <div class="card">
+    <h1 th:text="${foro.titulo}"></h1>
+    <p th:text="${foro.descripcion}"></p>
+    <p>Estado: <span class="badge" th:classappend="${foro.cerrado} ? 'badge-mal' : 'badge-ok'" th:text="${foro.cerrado} ? 'Cerrado' : 'Abierto'"></span> · Vence: <span th:text="${foro.fechaLimite}"></span></p>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
 
-  <form th:if="${esInstructorDueno and not foro.cerrado}" th:action="@{/foros/{id}/cerrar(id=${foro.id})}" method="post">
-    <button class="btn btn-outline">Cerrar foro</button>
-  </form>
+    <form th:if="${esInstructorDueno and not foro.cerrado}" th:action="@{/foros/{id}/cerrar(id=${foro.id})}" method="post">
+      <button class="btn btn-outline">Cerrar foro</button>
+    </form>
 
-  <div th:each="c : ${comentarios}" class="comentario">
-    <p><strong th:text="${c.usuario.nombreCompleto()}"></strong> · <span th:text="${c.fechaPublicacion}"></span></p>
-    <p th:text="${c.contenido}"></p>
-    <form th:if="${esInstructorDueno}" th:action="@{/foros/{fid}/comentarios/{cid}/eliminar(fid=${foro.id},cid=${c.id})}" method="post">
-      <button>Eliminar comentario</button>
+    <div th:each="c : ${comentarios}" class="card" style="margin:1rem 0;">
+      <p><strong th:text="${c.usuario.nombreCompleto()}"></strong> · <span th:text="${c.fechaPublicacion}"></span></p>
+      <p th:text="${c.contenido}"></p>
+      <form th:if="${esInstructorDueno}" th:action="@{/foros/{fid}/comentarios/{cid}/eliminar(fid=${foro.id},cid=${c.id})}" method="post">
+        <button class="btn btn-ghost">Eliminar comentario</button>
+      </form>
+    </div>
+
+    <form th:unless="${foro.cerrado}" th:action="@{/foros/{id}/comentar(id=${foro.id})}" method="post" style="display:flex;flex-direction:column;gap:.8rem;max-width:520px;margin-top:1rem;">
+      <div class="form-group">
+        <label for="contenido">Responder</label>
+        <textarea id="contenido" name="contenido" required></textarea>
+      </div>
+      <button class="btn btn-primary">Publicar</button>
     </form>
   </div>
-
-  <form th:unless="${foro.cerrado}" th:action="@{/foros/{id}/comentar(id=${foro.id})}" method="post">
-    <label>Responder <textarea name="contenido" required></textarea></label>
-    <button class="btn btn-primary">Publicar</button>
-  </form>
 </main>
 <footer th:replace="~{fragmentos :: pie}"></footer>
 </body>

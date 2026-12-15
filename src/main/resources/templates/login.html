@@ -3,13 +3,16 @@
 <head th:replace="~{fragmentos :: cabeza('Iniciar sesión')}"></head>
 <body>
 <nav th:replace="~{fragmentos :: menu}"></nav>
-<main class="container login-wrap">
+<main class="container" style="display:grid;justify-items:center;padding:3rem 1.5rem 4rem;">
   <div class="login-caja">
+    <img src="/img/acadex-logo-claro.png" alt="Acadex" class="logo-img">
     <h1>Iniciar sesión</h1>
     <div th:replace="~{fragmentos :: mensajes}"></div>
     <form th:action="@{/login}" method="post">
-      <label>Correo <input type="email" name="correo" autocomplete="username" required></label>
-      <label>Contraseña <input type="password" name="password" autocomplete="current-password" required></label>
+      <label for="correo">Correo</label>
+      <input id="correo" type="email" name="correo" autocomplete="username" required>
+      <label for="password">Contraseña</label>
+      <input id="password" type="password" name="password" autocomplete="current-password" required>
       <button type="submit" class="btn btn-primary">Entrar</button>
     </form>
     <p class="nota-pie">Usuarios de prueba: admin@acadex.edu.co · instructor@acadex.edu.co · estudiante@acadex.edu.co (clave: acadex123)</p>
