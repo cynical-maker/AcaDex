@@ -26,7 +26,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http, RedireccionPorRol redireccion) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/index.html", "/login", "/registro.html",
+                .requestMatchers("/", "/index.html", "/login",
                                  "/estilos.css", "/panel.css", "/img/**", "/error").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")              // RF-03 (rutas)
                 .requestMatchers("/instructor/**").hasRole("INSTRUCTOR")
