@@ -15,6 +15,7 @@
 ## Enlace de documentación
 - **Drive**: https://drive.google.com/drive/folders/1bUutuZ4B855a8OIUcDlvb-nKjTdsgGmT?usp=drive_link
 
+
 Proyecto formativo SENA ADSO · Ficha 3230489 · Instructor: Juan Carlos Ceballos Mendoza
 
 Acadex centraliza tres pilares en una plataforma web ágil (principio de fricción cero):
